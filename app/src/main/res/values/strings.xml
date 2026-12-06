@@ -1,0 +1,10 @@
+<resources>
+    <string name="app_name">HCC CALLGUARD</string>
+    <string name="home_subtitle">Offline-first call protection</string>
+    <string name="home_notice_title">Foundation build</string>
+    <string name="home_notice_body">This is the Phase 0 project foundation. Call blocking is not implemented yet, so no calls are screened or blocked.</string>
+    <string name="theme_label">Appearance</string>
+    <string name="theme_system">System</string>
+    <string name="theme_dark">Dark</string>
+    <string name="theme_light">Light</string>
+</resources>

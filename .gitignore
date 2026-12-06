@@ -3,6 +3,15 @@
 build/
 local.properties
 .idea/
+.DS_Store
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Never commit signing material or build outputs
 *.jks
 *.keystore
 keystore.properties
+*.apk
+*.aab
+google-services.json
