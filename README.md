@@ -9,9 +9,16 @@ Premium, offline-first Android call-blocking app.
 
 ## Status
 
-**Phase 0: project foundation.** The app launches and shows a foundation screen
-with a persisted theme selector. **Call blocking is not implemented yet.**
-No permissions are requested.
+**Phase 1: premium UI and navigation.** All 14 screens exist, with bottom navigation,
+Dark / Light / System themes and a selectable accent color.
+
+**Call blocking is not implemented yet.** The protection switch and mode (Strict / Smart)
+are saved as preferences, but no calls are screened or blocked. Whitelist, blacklist,
+firewall, automation, history, analytics and backup screens show empty states until
+their phases are built.
+
+No internet permission is declared. Library components (for example WorkManager) add a
+few standard permissions; the Privacy & Security screen lists the real declared set.
 
 ## Structure
 
@@ -19,11 +26,11 @@ No permissions are requested.
 app/src/main/java/in/hariom/callguard/
   core/         DI modules
   data/         repository implementations (DataStore)
-  domain/       models and repository interfaces
+  domain/       models, policies, repository interfaces
   database/     Room database, entities, DAOs
-  navigation/   routes and NavHost
-  ui/           theme and shared view models
-  features/     feature screens
+  navigation/   routes, bottom destinations, NavHost
+  ui/           theme and shared components
+  features/     one package per screen
   service/ permissions/ security/ workers/   reserved for later phases
 ```
 
@@ -40,5 +47,5 @@ Local build (needs JDK 17 and the Android SDK):
 
 ## Privacy
 
-No network code, no analytics, no contact or call data leaves the device.
+No analytics and no contact or call data leaves the device.
 No signing keys are stored in this repository.

@@ -25,6 +25,7 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         setContent {
             val themeMode by viewModel.themeMode.collectAsStateWithLifecycle()
+            val accent by viewModel.accentColor.collectAsStateWithLifecycle()
             val darkTheme = themeMode.useDarkTheme()
 
             DisposableEffect(darkTheme) {
@@ -35,11 +36,8 @@ class MainActivity : ComponentActivity() {
                 onDispose { }
             }
 
-            CallGuardTheme(themeMode = themeMode) {
-                AppNavHost(
-                    themeMode = themeMode,
-                    onThemeModeChange = viewModel::setThemeMode
-                )
+            CallGuardTheme(themeMode = themeMode, accent = accent) {
+                AppNavHost()
             }
         }
     }
