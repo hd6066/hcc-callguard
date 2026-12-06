@@ -61,11 +61,19 @@ class SettingsRepositoryImpl @Inject constructor(
         dataStore.edit { it[KEY_ONBOARDING_COMPLETED] = completed }
     }
 
+    override val contactsPermissionRequested: Flow<Boolean> =
+        preferences.map { it[KEY_CONTACTS_REQUESTED] ?: false }
+
+    override suspend fun setContactsPermissionRequested(requested: Boolean) {
+        dataStore.edit { it[KEY_CONTACTS_REQUESTED] = requested }
+    }
+
     private companion object {
         val KEY_THEME_MODE = stringPreferencesKey("theme_mode")
         val KEY_ACCENT_COLOR = stringPreferencesKey("accent_color")
         val KEY_PROTECTION_MODE = stringPreferencesKey("protection_mode")
         val KEY_PROTECTION_ENABLED = booleanPreferencesKey("protection_enabled")
         val KEY_ONBOARDING_COMPLETED = booleanPreferencesKey("onboarding_completed")
+        val KEY_CONTACTS_REQUESTED = booleanPreferencesKey("contacts_permission_requested")
     }
 }

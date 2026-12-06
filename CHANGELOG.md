@@ -2,6 +2,22 @@
 
 All notable changes are documented here. Format based on Keep a Changelog.
 
+## [0.3.0] - Phase 2
+
+### Added
+- Setup wizard (6 steps): welcome, how call screening works, Contacts permission,
+  call screening role, readiness check, enable protection.
+- READ_CONTACTS runtime permission flow with granted / not asked / denied / blocked states
+  and a shortcut to Android app settings when Android will not ask again.
+- Call screening role request through RoleManager, with detection of role loss on resume.
+- Protection readiness indicator on the Dashboard and Protection screens.
+- Declared `HccCallScreeningService` (BIND_SCREENING_SERVICE) so Android can offer the role.
+- Unit tests for permission status and readiness logic.
+
+### Notes
+- The service allows every call in this phase. Call blocking arrives in Phase 3.
+- READ_CALL_LOG is not requested.
+
 ## [0.2.0] - Phase 1
 
 ### Added

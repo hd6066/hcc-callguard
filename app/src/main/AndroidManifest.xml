@@ -2,7 +2,9 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
-    <!-- Phase 0: no permissions are requested. -->
+    <!-- Phase 2: Contacts is used only to check whether a caller is saved.
+         The call log permission is intentionally not requested. -->
+    <uses-permission android:name="android.permission.READ_CONTACTS" />
 
     <application
         android:name=".CallGuardApp"
@@ -21,6 +23,16 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <!-- Required for Android to offer the call screening role to this app. -->
+        <service
+            android:name=".service.HccCallScreeningService"
+            android:exported="true"
+            android:permission="android.permission.BIND_SCREENING_SERVICE">
+            <intent-filter>
+                <action android:name="android.telecom.CallScreeningService" />
+            </intent-filter>
+        </service>
 
         <!-- WorkManager is initialised by CallGuardApp (Hilt worker factory). -->
         <provider

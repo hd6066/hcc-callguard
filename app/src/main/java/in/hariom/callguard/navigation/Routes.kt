@@ -3,6 +3,7 @@ package `in`.hariom.callguard.navigation
 object Routes {
     const val SPLASH = "splash"
     const val ONBOARDING = "onboarding"
+    const val SETUP = "setup"
 
     // Bottom navigation tabs
     const val DASHBOARD = "dashboard"

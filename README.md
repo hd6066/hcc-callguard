@@ -9,8 +9,10 @@ Premium, offline-first Android call-blocking app.
 
 ## Status
 
-**Phase 1: premium UI and navigation.** All 14 screens exist, with bottom navigation,
-Dark / Light / System themes and a selectable accent color.
+**Phase 2: permissions and call screening setup.** A setup wizard requests Contacts access
+and the Android call screening role, and a readiness indicator shows what is missing.
+All 14 screens exist, with bottom navigation, Dark / Light / System themes and a
+selectable accent color. The only dangerous permission requested is READ_CONTACTS.
 
 **Call blocking is not implemented yet.** The protection switch and mode (Strict / Smart)
 are saved as preferences, but no calls are screened or blocked. Whitelist, blacklist,

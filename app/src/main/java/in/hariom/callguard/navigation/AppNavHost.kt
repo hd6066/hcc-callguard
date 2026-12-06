@@ -33,6 +33,7 @@ import `in`.hariom.callguard.features.onboarding.OnboardingScreen
 import `in`.hariom.callguard.features.privacy.PrivacySecurityScreen
 import `in`.hariom.callguard.features.protection.ProtectionScreen
 import `in`.hariom.callguard.features.settings.SettingsScreen
+import `in`.hariom.callguard.features.setup.SetupWizardScreen
 import `in`.hariom.callguard.features.splash.SplashScreen
 import `in`.hariom.callguard.features.whitelist.WhitelistScreen
 
@@ -47,6 +48,15 @@ fun AppNavHost(navController: NavHostController = rememberNavController()) {
     }
     val openTab: (String) -> Unit = { route -> navController.navigateToTab(route) }
     val goBack: () -> Unit = { navController.popBackStack() }
+    val openSetup: () -> Unit = {
+        navController.navigate(Routes.SETUP) { launchSingleTop = true }
+    }
+    val exitSetup: () -> Unit = {
+        navController.navigate(Routes.DASHBOARD) {
+            popUpTo(Routes.SETUP) { inclusive = true }
+            launchSingleTop = true
+        }
+    }
 
     Scaffold(
         containerColor = MaterialTheme.colorScheme.background,
@@ -82,17 +92,25 @@ fun AppNavHost(navController: NavHostController = rememberNavController()) {
             composable(Routes.ONBOARDING) {
                 OnboardingScreen(
                     onFinished = {
-                        navController.navigate(Routes.DASHBOARD) {
+                        navController.navigate(Routes.SETUP) {
                             popUpTo(Routes.ONBOARDING) { inclusive = true }
                         }
                     }
                 )
             }
 
+            composable(Routes.SETUP) { SetupWizardScreen(onExit = exitSetup) }
+
             composable(Routes.DASHBOARD) {
-                DashboardScreen(onOpenScreen = openScreen, onOpenTab = openTab)
+                DashboardScreen(
+                    onOpenScreen = openScreen,
+                    onOpenTab = openTab,
+                    onOpenSetup = openSetup
+                )
             }
-            composable(Routes.PROTECTION) { ProtectionScreen(onOpenScreen = openScreen) }
+            composable(Routes.PROTECTION) {
+                ProtectionScreen(onOpenScreen = openScreen, onOpenSetup = openSetup)
+            }
             composable(Routes.HISTORY) { HistoryScreen() }
             composable(Routes.ANALYTICS) { AnalyticsScreen() }
             composable(Routes.SETTINGS) { SettingsScreen(onOpenScreen = openScreen) }

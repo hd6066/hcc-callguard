@@ -43,6 +43,9 @@ class ProtectionViewModel @Inject constructor(
 
     fun setMode(mode: ProtectionMode) = request(uiState.value.enabled, mode)
 
+    /** Sets both values in one decision, so the Strict warning sees the final combination. */
+    fun setProtection(enabled: Boolean, mode: ProtectionMode) = request(enabled, mode)
+
     fun confirmPending() {
         pending.value?.let { (enabled, mode) -> apply(enabled, mode) }
         pending.value = null

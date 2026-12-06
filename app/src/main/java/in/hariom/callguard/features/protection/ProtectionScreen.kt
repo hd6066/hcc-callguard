@@ -34,6 +34,9 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import `in`.hariom.callguard.domain.model.ProtectionMode
+import `in`.hariom.callguard.features.setup.SetupViewModel
+import `in`.hariom.callguard.ui.components.OnActivityResume
+import `in`.hariom.callguard.ui.components.ReadinessCard
 import `in`.hariom.callguard.navigation.Routes
 import `in`.hariom.callguard.ui.components.EngineNotice
 import `in`.hariom.callguard.ui.components.NavRow
@@ -45,9 +48,13 @@ import `in`.hariom.callguard.ui.components.StrictModeWarningDialog
 @Composable
 fun ProtectionScreen(
     onOpenScreen: (String) -> Unit,
-    viewModel: ProtectionViewModel = hiltViewModel()
+    onOpenSetup: () -> Unit,
+    viewModel: ProtectionViewModel = hiltViewModel(),
+    setupViewModel: SetupViewModel = hiltViewModel()
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
+    val readiness by setupViewModel.readiness.collectAsStateWithLifecycle()
+    OnActivityResume { setupViewModel.refresh(false) }
 
     ScreenScaffold(title = "Protection") { padding ->
         Column(
@@ -75,6 +82,8 @@ fun ProtectionScreen(
                     Switch(checked = state.enabled, onCheckedChange = viewModel::setEnabled)
                 }
             }
+
+            ReadinessCard(readiness = readiness, onClick = onOpenSetup)
 
             EngineNotice()
 

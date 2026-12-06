@@ -11,10 +11,12 @@ interface SettingsRepository {
     val protectionMode: Flow<ProtectionMode>
     val protectionEnabled: Flow<Boolean>
     val onboardingCompleted: Flow<Boolean>
+    val contactsPermissionRequested: Flow<Boolean>
 
     suspend fun setThemeMode(mode: ThemeMode)
     suspend fun setAccentColor(accent: AccentColor)
     suspend fun setProtectionMode(mode: ProtectionMode)
     suspend fun setProtectionEnabled(enabled: Boolean)
     suspend fun setOnboardingCompleted(completed: Boolean)
+    suspend fun setContactsPermissionRequested(requested: Boolean)
 }
