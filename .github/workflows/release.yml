@@ -1,0 +1,93 @@
+name: Release APK
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Version name without the v, for example 0.5.1"
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      VERSION_CODE: ${{ github.run_number }}
+      RAW_VERSION: ${{ inputs.version || github.ref_name }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.10.2"
+
+      - name: Prepare version and signing key
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+        run: |
+          VERSION="${RAW_VERSION#v}"
+          echo "VERSION=$VERSION" >> "$GITHUB_ENV"
+          if [ -z "$KEYSTORE_BASE64" ]; then
+            echo "::error::The KEYSTORE_BASE64 secret is missing."
+            exit 1
+          fi
+          echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/release.jks"
+          echo "KEYSTORE_PATH=$RUNNER_TEMP/release.jks" >> "$GITHUB_ENV"
+
+      - name: Test and build signed release APK
+        env:
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          if [ -f ./gradlew ]; then
+            chmod +x ./gradlew
+            GRADLE=./gradlew
+          else
+            GRADLE=gradle
+          fi
+          $GRADLE --no-daemon testDebugUnitTest assembleRelease \
+            -PversionCode="$VERSION_CODE" -PversionName="$VERSION" --stacktrace
+
+      - name: Verify signature and write update info
+        run: |
+          APK=app/build/outputs/apk/release/app-release.apk
+          if [ ! -f "$APK" ]; then
+            echo "::error::The signed APK was not produced."
+            exit 1
+          fi
+          APKSIGNER="$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)/apksigner"
+          "$APKSIGNER" verify --print-certs "$APK"
+          mkdir -p dist
+          cp "$APK" dist/hcc-callguard.apk
+          SHA="$(sha256sum dist/hcc-callguard.apk | cut -d' ' -f1)"
+          cat > dist/update.json <<JSON
+          {
+            "versionCode": $VERSION_CODE,
+            "versionName": "$VERSION",
+            "apkUrl": "https://github.com/$GITHUB_REPOSITORY/releases/download/v$VERSION/hcc-callguard.apk",
+            "sha256": "$SHA",
+            "notes": "Build $VERSION_CODE"
+          }
+          JSON
+          cat dist/update.json
+          ls -l dist
+
+      - name: Publish GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "v$VERSION" dist/hcc-callguard.apk dist/update.json \
+            --title "HCC CALLGUARD $VERSION" \
+            --notes "Build $VERSION_CODE. In the app: Settings, App updates, Check for updates." \
+            --target "$GITHUB_SHA"

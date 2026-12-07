@@ -4,6 +4,7 @@ object Routes {
     const val SPLASH = "splash"
     const val ONBOARDING = "onboarding"
     const val SETUP = "setup"
+    const val UPDATE = "update"
 
     // Bottom navigation tabs
     const val DASHBOARD = "dashboard"

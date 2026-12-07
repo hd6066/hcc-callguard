@@ -16,6 +16,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Backup
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Info
+import androidx.compose.material.icons.filled.SystemUpdate
 import androidx.compose.material.icons.filled.PrivacyTip
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
@@ -113,6 +114,12 @@ fun SettingsScreen(
                 title = "Privacy & Security",
                 subtitle = "Permissions and data on this device",
                 onClick = { onOpenScreen(Routes.PRIVACY) }
+            )
+            NavRow(
+                icon = Icons.Filled.SystemUpdate,
+                title = "App updates",
+                subtitle = "Check for a newer version",
+                onClick = { onOpenScreen(Routes.UPDATE) }
             )
             NavRow(
                 icon = Icons.Filled.Info,

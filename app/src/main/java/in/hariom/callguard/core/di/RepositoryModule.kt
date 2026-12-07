@@ -13,7 +13,9 @@ import `in`.hariom.callguard.domain.repository.BlockedCallRepository
 import `in`.hariom.callguard.domain.repository.ContactLookupRepository
 import `in`.hariom.callguard.domain.repository.NumberRuleRepository
 import `in`.hariom.callguard.domain.repository.ProtectionStateRepository
+import `in`.hariom.callguard.data.update.UpdateRepositoryImpl
 import `in`.hariom.callguard.domain.repository.SettingsRepository
+import `in`.hariom.callguard.domain.repository.UpdateRepository
 import javax.inject.Singleton
 
 @Module
@@ -43,4 +45,8 @@ abstract class RepositoryModule {
     @Binds
     @Singleton
     abstract fun bindBlockedCallRepository(impl: BlockedCallRepositoryImpl): BlockedCallRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindUpdateRepository(impl: UpdateRepositoryImpl): UpdateRepository
 }

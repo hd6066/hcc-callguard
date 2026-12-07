@@ -67,7 +67,8 @@ fun PrivacySecurityScreen(onBack: () -> Unit) {
                         style = MaterialTheme.typography.titleMedium
                     )
                     Text(
-                        text = "This is read from the app's declared permissions.",
+                        text = "Internet is used only when you check for or download an app update, " +
+                            "never to screen calls.",
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )

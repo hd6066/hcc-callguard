@@ -21,8 +21,10 @@ until whitelist and blacklist management is built (Phase 4); the trusted and blo
 tables exist but are empty. Firewall, automation, analytics and backup screens show empty
 states until their phases are built.
 
-No internet permission is declared. Library components (for example WorkManager) add a
-few standard permissions; the Privacy & Security screen lists the real declared set.
+Internet access is used only when you tap **Check for updates** in Settings. It is never
+used to screen calls and no personal data is sent. Library components (for example
+WorkManager) add a few standard permissions; the Privacy & Security screen lists the real
+declared set.
 
 ## Structure
 
@@ -48,6 +50,18 @@ Local build (needs JDK 17 and the Android SDK):
 ```
 ./gradlew testDebugUnitTest assembleDebug
 ```
+
+## Releases and in-app updates
+
+Pushing a tag such as `v0.5.1` runs the *Release APK* workflow. It builds a signed,
+R8-shrunk APK and publishes it, with `update.json`, as a GitHub Release. In the app,
+open Settings, App updates, Check for updates. The app only downloads from this
+repository's releases, checks the SHA-256 of the file, and Android itself refuses any
+APK that is not signed with the same key.
+
+The signing key lives only in GitHub Secrets (`KEYSTORE_BASE64`, `KEYSTORE_PASSWORD`,
+`KEY_ALIAS`, `KEY_PASSWORD`). Keep a private backup of the keystore: if it is lost,
+users must uninstall and reinstall to get updates.
 
 ## Privacy
 

@@ -14,18 +14,36 @@ android {
         applicationId = "in.hariom.callguard"
         minSdk = 29
         targetSdk = 35
-        versionCode = 4
-        versionName = "0.4.0"
+        // CI passes -PversionCode and -PversionName; local builds use these defaults.
+        versionCode = (project.findProperty("versionCode") as? String)?.toIntOrNull() ?: 5
+        versionName = (project.findProperty("versionName") as? String) ?: "0.5.0"
+    }
+
+    // Signing material comes only from environment variables (GitHub Secrets in CI).
+    // Nothing secret is stored in this repository.
+    val releaseKeystorePath: String? = System.getenv("KEYSTORE_PATH")
+    signingConfigs {
+        if (releaseKeystorePath != null) {
+            create("release") {
+                storeFile = file(releaseKeystorePath)
+                storePassword = System.getenv("KEYSTORE_PASSWORD")
+                keyAlias = System.getenv("KEY_ALIAS")
+                keyPassword = System.getenv("KEY_PASSWORD")
+            }
+        }
     }
 
     buildTypes {
         release {
-            // R8 is configured in proguard-rules.pro and gets enabled in Phase 14.
-            isMinifyEnabled = false
+            isMinifyEnabled = true
+            isShrinkResources = true
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
+            if (releaseKeystorePath != null) {
+                signingConfig = signingConfigs.getByName("release")
+            }
         }
     }
 
@@ -75,4 +93,5 @@ dependencies {
     implementation(libs.androidx.work.runtime.ktx)
 
     testImplementation(libs.junit)
+    testImplementation("org.json:json:20240303")
 }

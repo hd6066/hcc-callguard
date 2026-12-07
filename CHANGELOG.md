@@ -2,6 +2,18 @@
 
 All notable changes are documented here. Format based on Keep a Changelog.
 
+## [0.5.0] - In-app updates
+
+### Added
+- Settings, App updates: check GitHub Releases, download, verify SHA-256 and hand the APK
+  to Android's installer. Manual only; there are no background checks.
+- INTERNET and REQUEST_INSTALL_PACKAGES permissions, used only for updates.
+- Release workflow: signed, R8-shrunk release APK + `update.json` published per version tag.
+- Release builds now use R8 (minify and resource shrinking) and read signing material from
+  environment variables only.
+- Version code and name are injected by CI; local builds use defaults.
+- Unit tests for the update manifest parser and version comparison.
+
 ## [0.4.0] - Phase 3
 
 ### Added

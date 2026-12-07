@@ -166,7 +166,7 @@ fun SetupWizardScreen(
                                         "decides, and tells Android to allow or reject the call.",
                                     "Some calls arrive without a number, for example hidden " +
                                         "caller ID. HCC CALLGUARD does not need your call log, " +
-                                        "does not listen to calls and does not declare internet access."
+                                        "does not listen to calls and never uses the internet to decide about a call."
                                 )
                             )
 
