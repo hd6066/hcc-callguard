@@ -47,8 +47,9 @@ fun PrivacySecurityScreen(onBack: () -> Unit) {
                 ) {
                     Text("Local storage only", style = MaterialTheme.typography.titleMedium)
                     Text(
-                        text = "HCC CALLGUARD currently stores only your app preferences " +
-                            "(theme, accent color and protection choice) on this device.",
+                        text = "HCC CALLGUARD stores your app preferences, your trusted and " +
+                            "blocked numbers, and a list of calls it blocked. All of this stays " +
+                            "on this device and is never uploaded.",
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )

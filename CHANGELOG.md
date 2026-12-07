@@ -2,6 +2,26 @@
 
 All notable changes are documented here. Format based on Keep a Changelog.
 
+## [0.4.0] - Phase 3
+
+### Added
+- Real call screening: `HccCallScreeningService` decides locally with `CallDecisionEngine`.
+- Strict mode: allows saved contacts and trusted numbers, blocks other identifiable numbers.
+- Blacklisted numbers are blocked even when saved. Protection OFF allows every call.
+- Missing Contacts permission pauses Strict protection (calls are allowed) and shows an
+  in-app notice plus an optional notification.
+- Hidden, restricted and invalid numbers are allowed safely.
+- `PhoneNumberNormalizer` with careful matching (no loose suffix matching between two
+  national-format numbers).
+- Duplicate-callback protection, a 3 second decision timeout and fail-open error handling.
+- Room schema v2 (trusted_numbers, blocked_numbers, blocked_calls) with a real migration.
+- Dashboard counters, recent blocked calls and a basic blocked-call list are now real.
+- Unit tests for the normalizer, the decision engine, the duplicate guard and the pause rule.
+
+### Notes
+- Blocked calls are rejected without ringing. Android may still add them to the system call log.
+- Trusted and blocked number tables are empty until Phase 4 adds management screens.
+
 ## [0.3.0] - Phase 2
 
 ### Added

@@ -1,6 +1,6 @@
 package `in`.hariom.callguard.domain.model
 
-/** Decides when the user must confirm Strict mode before it takes effect. */
+/** Rules about when Strict mode needs the user's attention. */
 object StrictModePolicy {
 
     /**
@@ -17,4 +17,17 @@ object StrictModePolicy {
         val nowStrictActive = nowEnabled && nowMode == ProtectionMode.STRICT
         return nowStrictActive && !wasStrictActive
     }
+
+    /**
+     * Strict protection is switched on and HCC CALLGUARD is the screening app, but Contacts
+     * access is missing. Calls are allowed instead of blocking everyone.
+     */
+    fun isPausedByMissingContacts(
+        enabled: Boolean,
+        mode: ProtectionMode,
+        readiness: ProtectionReadiness
+    ): Boolean = enabled &&
+        mode == ProtectionMode.STRICT &&
+        readiness.role == ScreeningRoleStatus.HELD &&
+        readiness.contacts != ContactsPermissionStatus.GRANTED
 }

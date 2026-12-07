@@ -6,6 +6,9 @@
          The call log permission is intentionally not requested. -->
     <uses-permission android:name="android.permission.READ_CONTACTS" />
 
+    <!-- Optional: lets the app tell you when Strict protection is paused. -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
     <application
         android:name=".CallGuardApp"
         android:allowBackup="false"

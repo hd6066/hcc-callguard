@@ -9,15 +9,17 @@ Premium, offline-first Android call-blocking app.
 
 ## Status
 
-**Phase 2: permissions and call screening setup.** A setup wizard requests Contacts access
-and the Android call screening role, and a readiness indicator shows what is missing.
-All 14 screens exist, with bottom navigation, Dark / Light / System themes and a
-selectable accent color. The only dangerous permission requested is READ_CONTACTS.
+**Phase 3: core call blocking engine.** HCC CALLGUARD is an Android call screening service.
+Strict mode blocks identifiable callers that are not saved in Contacts and not trusted;
+blacklisted numbers are blocked in every mode. If Contacts access is missing, Strict
+protection pauses instead of blocking everyone. A setup wizard requests Contacts access and
+the call screening role. All 14 screens exist, with bottom navigation, Dark / Light / System
+themes and a selectable accent color. Dangerous permission requested: READ_CONTACTS.
 
-**Call blocking is not implemented yet.** The protection switch and mode (Strict / Smart)
-are saved as preferences, but no calls are screened or blocked. Whitelist, blacklist,
-firewall, automation, history, analytics and backup screens show empty states until
-their phases are built.
+Hidden or invalid numbers are always allowed for now. Smart mode has no rules to apply
+until whitelist and blacklist management is built (Phase 4); the trusted and blocked number
+tables exist but are empty. Firewall, automation, analytics and backup screens show empty
+states until their phases are built.
 
 No internet permission is declared. Library components (for example WorkManager) add a
 few standard permissions; the Privacy & Security screen lists the real declared set.

@@ -8,7 +8,11 @@ import dagger.hilt.InstallIn
 import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.components.SingletonComponent
 import `in`.hariom.callguard.database.CallGuardDatabase
+import `in`.hariom.callguard.database.CallGuardMigrations
 import `in`.hariom.callguard.database.dao.AppMetaDao
+import `in`.hariom.callguard.database.dao.BlockedCallDao
+import `in`.hariom.callguard.database.dao.BlockedNumberDao
+import `in`.hariom.callguard.database.dao.TrustedNumberDao
 import javax.inject.Singleton
 
 @Module
@@ -20,8 +24,21 @@ object DatabaseModule {
     @Singleton
     fun provideDatabase(@ApplicationContext context: Context): CallGuardDatabase =
         Room.databaseBuilder(context, CallGuardDatabase::class.java, CallGuardDatabase.NAME)
+            .addMigrations(CallGuardMigrations.MIGRATION_1_2)
             .build()
 
     @Provides
     fun provideAppMetaDao(database: CallGuardDatabase): AppMetaDao = database.appMetaDao()
+
+    @Provides
+    fun provideTrustedNumberDao(database: CallGuardDatabase): TrustedNumberDao =
+        database.trustedNumberDao()
+
+    @Provides
+    fun provideBlockedNumberDao(database: CallGuardDatabase): BlockedNumberDao =
+        database.blockedNumberDao()
+
+    @Provides
+    fun provideBlockedCallDao(database: CallGuardDatabase): BlockedCallDao =
+        database.blockedCallDao()
 }

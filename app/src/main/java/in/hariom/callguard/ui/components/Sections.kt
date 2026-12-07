@@ -107,8 +107,9 @@ fun EngineNotice(modifier: Modifier = Modifier) {
                 tint = MaterialTheme.colorScheme.secondary
             )
             Text(
-                text = "Preview build: the call screening engine is not active yet. " +
-                    "Your protection choice is saved, but no calls are screened or blocked.",
+                text = "Calls are screened only while protection is ON and HCC CALLGUARD is your " +
+                    "call screening app. Strict mode uses your saved contacts. Smart mode blocks " +
+                    "nothing until whitelist and blacklist management arrives.",
                 style = MaterialTheme.typography.bodyMedium
             )
         }

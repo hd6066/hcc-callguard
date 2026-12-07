@@ -36,6 +36,8 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import `in`.hariom.callguard.domain.model.ProtectionMode
 import `in`.hariom.callguard.features.setup.SetupViewModel
 import `in`.hariom.callguard.ui.components.OnActivityResume
+import `in`.hariom.callguard.domain.model.StrictModePolicy
+import `in`.hariom.callguard.ui.components.ProtectionPausedCard
 import `in`.hariom.callguard.ui.components.ReadinessCard
 import `in`.hariom.callguard.navigation.Routes
 import `in`.hariom.callguard.ui.components.EngineNotice
@@ -84,6 +86,10 @@ fun ProtectionScreen(
             }
 
             ReadinessCard(readiness = readiness, onClick = onOpenSetup)
+
+            if (StrictModePolicy.isPausedByMissingContacts(state.enabled, state.mode, readiness)) {
+                ProtectionPausedCard(onOpenSetup = onOpenSetup)
+            }
 
             EngineNotice()
 

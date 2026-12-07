@@ -28,6 +28,9 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import `in`.hariom.callguard.features.protection.ProtectionViewModel
 import `in`.hariom.callguard.features.setup.SetupViewModel
 import `in`.hariom.callguard.ui.components.OnActivityResume
+import `in`.hariom.callguard.domain.model.StrictModePolicy
+import `in`.hariom.callguard.ui.components.BlockedCallRow
+import `in`.hariom.callguard.ui.components.ProtectionPausedCard
 import `in`.hariom.callguard.ui.components.ReadinessCard
 import `in`.hariom.callguard.features.protection.label
 import `in`.hariom.callguard.navigation.Routes
@@ -46,10 +49,13 @@ fun DashboardScreen(
     onOpenTab: (String) -> Unit,
     onOpenSetup: () -> Unit,
     viewModel: ProtectionViewModel = hiltViewModel(),
-    setupViewModel: SetupViewModel = hiltViewModel()
+    setupViewModel: SetupViewModel = hiltViewModel(),
+    dashboardViewModel: DashboardViewModel = hiltViewModel()
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val readiness by setupViewModel.readiness.collectAsStateWithLifecycle()
+    val stats by dashboardViewModel.stats.collectAsStateWithLifecycle()
+    val recent by dashboardViewModel.recent.collectAsStateWithLifecycle()
     OnActivityResume { setupViewModel.refresh(false) }
 
     ScreenScaffold(title = "HCC CALLGUARD") { padding ->
@@ -79,23 +85,42 @@ fun DashboardScreen(
 
             ReadinessCard(readiness = readiness, onClick = onOpenSetup)
 
+            if (StrictModePolicy.isPausedByMissingContacts(state.enabled, state.mode, readiness)) {
+                ProtectionPausedCard(onOpenSetup = onOpenSetup)
+            }
+
             EngineNotice()
 
-            // No blocking engine exists yet, so these counters are genuinely zero.
             Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                StatCard(value = "0", label = "Blocked today", modifier = Modifier.weight(1f))
-                StatCard(value = "0", label = "Total blocked", modifier = Modifier.weight(1f))
-                StatCard(value = "0", label = "Trusted", modifier = Modifier.weight(1f))
+                StatCard(
+                    value = stats.blockedToday.toString(),
+                    label = "Blocked today",
+                    modifier = Modifier.weight(1f)
+                )
+                StatCard(
+                    value = stats.totalBlocked.toString(),
+                    label = "Total blocked",
+                    modifier = Modifier.weight(1f)
+                )
+                StatCard(
+                    value = stats.trusted.toString(),
+                    label = "Trusted",
+                    modifier = Modifier.weight(1f)
+                )
             }
 
             SectionHeader("Recent blocked calls")
             PremiumCard {
-                EmptyState(
-                    icon = Icons.Filled.Block,
-                    title = "No blocked calls yet",
-                    description = "Blocked calls will appear here with the reason and the rule " +
-                        "that caused each decision."
-                )
+                if (recent.isEmpty()) {
+                    EmptyState(
+                        icon = Icons.Filled.Block,
+                        title = "No blocked calls yet",
+                        description = "Blocked calls will appear here with the reason and the " +
+                            "rule that caused each decision."
+                    )
+                } else {
+                    recent.forEach { call -> BlockedCallRow(call = call) }
+                }
                 TextButton(
                     onClick = { onOpenTab(Routes.HISTORY) },
                     modifier = Modifier
