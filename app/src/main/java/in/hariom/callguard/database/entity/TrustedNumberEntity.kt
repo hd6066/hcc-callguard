@@ -20,5 +20,7 @@ data class TrustedNumberEntity(
     @ColumnInfo(name = "label")
     val label: String?,
     @ColumnInfo(name = "created_at")
-    val createdAtMillis: Long
+    val createdAtMillis: Long,
+    @ColumnInfo(name = "is_emergency", defaultValue = "0")
+    val isEmergency: Boolean = false
 )

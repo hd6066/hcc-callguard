@@ -4,5 +4,6 @@ package `in`.hariom.callguard.domain.model
 data class ProtectionState(
     val enabled: Boolean,
     val mode: ProtectionMode,
+    val rules: SmartRules,
     val pauseNotified: Boolean
 )

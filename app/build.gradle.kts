@@ -15,8 +15,8 @@ android {
         minSdk = 29
         targetSdk = 35
         // CI passes -PversionCode and -PversionName; local builds use these defaults.
-        versionCode = (project.findProperty("versionCode") as? String)?.toIntOrNull() ?: 5
-        versionName = (project.findProperty("versionName") as? String) ?: "0.5.0"
+        versionCode = (project.findProperty("versionCode") as? String)?.toIntOrNull() ?: 6
+        versionName = (project.findProperty("versionName") as? String) ?: "0.6.0"
     }
 
     // Signing material comes only from environment variables (GitHub Secrets in CI).

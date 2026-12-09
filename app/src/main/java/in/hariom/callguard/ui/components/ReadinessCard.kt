@@ -56,7 +56,7 @@ fun ReadinessCard(
             "Contacts access and the call screening role are both set."
         ReadinessLevel.ATTENTION ->
             "HCC CALLGUARD is your call screening app, but Contacts access is missing. " +
-                "Strict mode needs it."
+                "Strict mode and the unknown-caller rule need it."
         ReadinessLevel.NOT_READY ->
             if (readiness.role == ScreeningRoleStatus.UNAVAILABLE) {
                 "This device does not offer the call screening role, so calls cannot be screened here."

@@ -10,10 +10,12 @@ enum class DecisionReason {
     NOT_INCOMING_CALL,
     HIDDEN_NUMBER,
     INVALID_NUMBER,
+    EMERGENCY_NUMBER,
     BLACKLISTED,
     TRUSTED_NUMBER,
     SAVED_CONTACT,
     UNSAVED_STRICT,
+    UNKNOWN_CALLER_SMART,
     SMART_NO_RULE_MATCHED,
     CONTACTS_PERMISSION_MISSING,
     LOOKUP_ERROR,
@@ -26,7 +28,9 @@ enum class DecisionReason {
     }
 }
 
+/** [ruleLabel] names the list entry that caused the decision, when there is one. */
 data class CallDecision(
     val action: CallAction,
-    val reason: DecisionReason
+    val reason: DecisionReason,
+    val ruleLabel: String? = null
 )

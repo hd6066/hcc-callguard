@@ -102,6 +102,10 @@ fun ProtectionScreen(
                 )
             }
 
+            SmartRulesSection()
+
+            ProfilesSection(onApplyMode = viewModel::setMode)
+
             SectionHeader("Rules")
             NavRow(
                 icon = Icons.Filled.CheckCircle,

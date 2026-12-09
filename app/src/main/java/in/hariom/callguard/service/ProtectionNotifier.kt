@@ -43,7 +43,7 @@ class ProtectionNotifier @Inject constructor(
             )
             val notification = NotificationCompat.Builder(context, CHANNEL_ID)
                 .setSmallIcon(R.drawable.ic_stat_shield)
-                .setContentTitle("Strict protection is paused")
+                .setContentTitle("Call blocking is paused")
                 .setContentText("Contacts access is off, so calls are being allowed.")
                 .setContentIntent(openApp)
                 .setAutoCancel(true)

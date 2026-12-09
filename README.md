@@ -16,10 +16,11 @@ protection pauses instead of blocking everyone. A setup wizard requests Contacts
 the call screening role. All 14 screens exist, with bottom navigation, Dark / Light / System
 themes and a selectable accent color. Dangerous permission requested: READ_CONTACTS.
 
-Hidden or invalid numbers are always allowed for now. Smart mode has no rules to apply
-until whitelist and blacklist management is built (Phase 4); the trusted and blocked number
-tables exist but are empty. Firewall, automation, analytics and backup screens show empty
-states until their phases are built.
+**Phase 4: protection rules.** Whitelist and blacklist management (add manually or from
+Contacts, edit, delete, search, sort, duplicate detection), emergency numbers that are
+always allowed, Smart mode rule toggles and list priority, and saved protection profiles.
+Hidden or invalid numbers are always allowed for now (firewall rules arrive in Phase 5).
+Automation, analytics and backup screens show empty states until their phases are built.
 
 Internet access is used only when you tap **Check for updates** in Settings. It is never
 used to screen calls and no personal data is sent. Library components (for example

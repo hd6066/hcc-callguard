@@ -7,7 +7,9 @@ import `in`.hariom.callguard.database.dao.BlockedCallDao
 import `in`.hariom.callguard.database.dao.BlockedNumberDao
 import `in`.hariom.callguard.database.dao.TrustedNumberDao
 import `in`.hariom.callguard.database.entity.AppMetaEntity
+import `in`.hariom.callguard.database.dao.ProfileDao
 import `in`.hariom.callguard.database.entity.BlockedCallEntity
+import `in`.hariom.callguard.database.entity.ProtectionProfileEntity
 import `in`.hariom.callguard.database.entity.BlockedNumberEntity
 import `in`.hariom.callguard.database.entity.TrustedNumberEntity
 
@@ -16,9 +18,10 @@ import `in`.hariom.callguard.database.entity.TrustedNumberEntity
         AppMetaEntity::class,
         TrustedNumberEntity::class,
         BlockedNumberEntity::class,
-        BlockedCallEntity::class
+        BlockedCallEntity::class,
+        ProtectionProfileEntity::class
     ],
-    version = 2,
+    version = 3,
     exportSchema = true
 )
 abstract class CallGuardDatabase : RoomDatabase() {
@@ -26,6 +29,7 @@ abstract class CallGuardDatabase : RoomDatabase() {
     abstract fun trustedNumberDao(): TrustedNumberDao
     abstract fun blockedNumberDao(): BlockedNumberDao
     abstract fun blockedCallDao(): BlockedCallDao
+    abstract fun profileDao(): ProfileDao
 
     companion object {
         const val NAME = "hcc_callguard.db"

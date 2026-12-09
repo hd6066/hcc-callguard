@@ -10,7 +10,8 @@ interface BlockedCallRepository {
     suspend fun record(
         number: NormalizedNumber.Valid?,
         reason: DecisionReason,
-        mode: ProtectionMode
+        mode: ProtectionMode,
+        ruleLabel: String? = null
     )
 
     fun observeTotalCount(): Flow<Int>

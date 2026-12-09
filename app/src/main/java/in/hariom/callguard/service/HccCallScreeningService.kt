@@ -69,7 +69,8 @@ class HccCallScreeningService : CallScreeningService() {
                     isIncoming = details.callDirection == Call.Details.DIRECTION_INCOMING,
                     number = number,
                     enabled = current.enabled,
-                    mode = current.mode
+                    mode = current.mode,
+                    rules = current.rules
                 )
             } ?: CallDecision(CallAction.ALLOW, DecisionReason.SCREENING_TIMEOUT)
         } catch (error: CancellationException) {
@@ -117,7 +118,8 @@ class HccCallScreeningService : CallScreeningService() {
                 blockedCalls.record(
                     number = number as? NormalizedNumber.Valid,
                     reason = decision.reason,
-                    mode = state?.mode ?: ProtectionMode.SMART
+                    mode = state?.mode ?: ProtectionMode.SMART,
+                    ruleLabel = decision.ruleLabel
                 )
             }
             when (decision.reason) {
@@ -128,7 +130,9 @@ class HccCallScreeningService : CallScreeningService() {
                     }
                 }
 
-                DecisionReason.SAVED_CONTACT, DecisionReason.UNSAVED_STRICT -> {
+                DecisionReason.SAVED_CONTACT,
+                DecisionReason.UNSAVED_STRICT,
+                DecisionReason.UNKNOWN_CALLER_SMART -> {
                     if (state?.pauseNotified == true) {
                         protectionStateRepository.setPauseNotified(false)
                     }

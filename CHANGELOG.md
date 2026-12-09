@@ -2,6 +2,24 @@
 
 All notable changes are documented here. Format based on Keep a Changelog.
 
+## [0.6.0] - Phase 4
+
+### Added
+- Whitelist and blacklist screens: add manually, pick from Contacts (no extra permission),
+  edit, delete, search, sort and duplicate detection.
+- Add a blocked caller to the whitelist or blacklist straight from Blocked History.
+- Emergency numbers: whitelist entries that are allowed even when blacklisted.
+- Smart mode rules with individual toggles (blacklist, whitelist, block callers not in
+  contacts) and a choice of which list wins when a number is on both.
+- Protection profiles: save the current mode and rules under a name, apply or delete later.
+- Blocked calls now record which rule caused the decision.
+- Room schema v3 (profiles table, emergency flag, rule label) with a real migration.
+- Unit tests for the engine priorities and the list search and sort.
+
+### Notes
+- Strict mode always applies emergency numbers, the blacklist, the whitelist and Contacts.
+- Hidden numbers are still always allowed; firewall rules come in Phase 5.
+
 ## [0.5.0] - In-app updates
 
 ### Added

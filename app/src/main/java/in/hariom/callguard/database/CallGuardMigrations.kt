@@ -46,4 +46,28 @@ object CallGuardMigrations {
             )
         }
     }
+
+    /**
+     * v2 -> v3: emergency flag on trusted numbers, rule label on blocked calls and the
+     * profiles table. Existing rows are kept; new columns get safe defaults.
+     */
+    val MIGRATION_2_3: Migration = object : Migration(2, 3) {
+        override fun migrate(db: SupportSQLiteDatabase) {
+            db.execSQL(
+                "ALTER TABLE `trusted_numbers` ADD COLUMN `is_emergency` INTEGER NOT NULL DEFAULT 0"
+            )
+            db.execSQL("ALTER TABLE `blocked_calls` ADD COLUMN `rule_label` TEXT")
+            db.execSQL(
+                "CREATE TABLE IF NOT EXISTS `protection_profiles` (" +
+                    "`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, " +
+                    "`name` TEXT NOT NULL, " +
+                    "`mode` TEXT NOT NULL, " +
+                    "`blacklist_enabled` INTEGER NOT NULL, " +
+                    "`whitelist_enabled` INTEGER NOT NULL, " +
+                    "`block_unknown` INTEGER NOT NULL, " +
+                    "`list_priority` TEXT NOT NULL, " +
+                    "`created_at` INTEGER NOT NULL)"
+            )
+        }
+    }
 }

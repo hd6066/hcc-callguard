@@ -11,6 +11,7 @@ import `in`.hariom.callguard.database.CallGuardDatabase
 import `in`.hariom.callguard.database.CallGuardMigrations
 import `in`.hariom.callguard.database.dao.AppMetaDao
 import `in`.hariom.callguard.database.dao.BlockedCallDao
+import `in`.hariom.callguard.database.dao.ProfileDao
 import `in`.hariom.callguard.database.dao.BlockedNumberDao
 import `in`.hariom.callguard.database.dao.TrustedNumberDao
 import javax.inject.Singleton
@@ -24,7 +25,7 @@ object DatabaseModule {
     @Singleton
     fun provideDatabase(@ApplicationContext context: Context): CallGuardDatabase =
         Room.databaseBuilder(context, CallGuardDatabase::class.java, CallGuardDatabase.NAME)
-            .addMigrations(CallGuardMigrations.MIGRATION_1_2)
+            .addMigrations(CallGuardMigrations.MIGRATION_1_2, CallGuardMigrations.MIGRATION_2_3)
             .build()
 
     @Provides
@@ -41,4 +42,7 @@ object DatabaseModule {
     @Provides
     fun provideBlockedCallDao(database: CallGuardDatabase): BlockedCallDao =
         database.blockedCallDao()
+
+    @Provides
+    fun provideProfileDao(database: CallGuardDatabase): ProfileDao = database.profileDao()
 }

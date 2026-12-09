@@ -21,14 +21,16 @@ class BlockedCallRepositoryImpl @Inject constructor(
     override suspend fun record(
         number: NormalizedNumber.Valid?,
         reason: DecisionReason,
-        mode: ProtectionMode
+        mode: ProtectionMode,
+        ruleLabel: String?
     ) {
         dao.insert(
             BlockedCallEntity(
                 timestampMillis = System.currentTimeMillis(),
                 number = number?.canonical,
                 reason = reason.name,
-                mode = mode.name
+                mode = mode.name,
+                ruleLabel = ruleLabel
             )
         )
     }
@@ -45,7 +47,8 @@ class BlockedCallRepositoryImpl @Inject constructor(
                     timestampMillis = row.timestampMillis,
                     number = row.number,
                     reason = DecisionReason.fromName(row.reason),
-                    mode = ProtectionMode.fromName(row.mode)
+                    mode = ProtectionMode.fromName(row.mode),
+                    ruleLabel = row.ruleLabel
                 )
             }
         }

@@ -15,6 +15,14 @@ import `in`.hariom.callguard.domain.repository.NumberRuleRepository
 import `in`.hariom.callguard.domain.repository.ProtectionStateRepository
 import `in`.hariom.callguard.data.update.UpdateRepositoryImpl
 import `in`.hariom.callguard.domain.repository.SettingsRepository
+import `in`.hariom.callguard.data.profiles.ProfileRepositoryImpl
+import `in`.hariom.callguard.data.rules.BlockedNumbersRepositoryImpl
+import `in`.hariom.callguard.data.rules.TrustedNumbersRepositoryImpl
+import `in`.hariom.callguard.data.settings.SmartRulesRepositoryImpl
+import `in`.hariom.callguard.domain.repository.BlockedNumbersRepository
+import `in`.hariom.callguard.domain.repository.ProfileRepository
+import `in`.hariom.callguard.domain.repository.SmartRulesRepository
+import `in`.hariom.callguard.domain.repository.TrustedNumbersRepository
 import `in`.hariom.callguard.domain.repository.UpdateRepository
 import javax.inject.Singleton
 
@@ -49,4 +57,24 @@ abstract class RepositoryModule {
     @Binds
     @Singleton
     abstract fun bindUpdateRepository(impl: UpdateRepositoryImpl): UpdateRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindSmartRulesRepository(impl: SmartRulesRepositoryImpl): SmartRulesRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindTrustedNumbersRepository(
+        impl: TrustedNumbersRepositoryImpl
+    ): TrustedNumbersRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindBlockedNumbersRepository(
+        impl: BlockedNumbersRepositoryImpl
+    ): BlockedNumbersRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindProfileRepository(impl: ProfileRepositoryImpl): ProfileRepository
 }

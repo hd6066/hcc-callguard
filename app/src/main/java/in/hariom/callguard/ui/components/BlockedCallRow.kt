@@ -25,6 +25,8 @@ val DecisionReason.displayText: String
     get() = when (this) {
         DecisionReason.BLACKLISTED -> "On your blacklist"
         DecisionReason.UNSAVED_STRICT -> "Not in your contacts (Strict mode)"
+        DecisionReason.EMERGENCY_NUMBER -> "Emergency number"
+        DecisionReason.UNKNOWN_CALLER_SMART -> "Not in your contacts (Smart rule)"
         DecisionReason.PROTECTION_OFF -> "Protection was off"
         DecisionReason.NOT_INCOMING_CALL -> "Not an incoming call"
         DecisionReason.HIDDEN_NUMBER -> "Hidden number"
@@ -62,7 +64,7 @@ fun BlockedCallRow(call: BlockedCall, modifier: Modifier = Modifier) {
                 style = MaterialTheme.typography.titleMedium
             )
             Text(
-                text = call.reason.displayText,
+                text = call.ruleLabel?.let { "${call.reason.displayText} ($it)" } ?: call.reason.displayText,
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )

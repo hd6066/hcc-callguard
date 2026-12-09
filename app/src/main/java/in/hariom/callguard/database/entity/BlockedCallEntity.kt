@@ -20,5 +20,7 @@ data class BlockedCallEntity(
     @ColumnInfo(name = "reason")
     val reason: String,
     @ColumnInfo(name = "mode")
-    val mode: String
+    val mode: String,
+    @ColumnInfo(name = "rule_label")
+    val ruleLabel: String? = null
 )

@@ -5,5 +5,6 @@ data class BlockedCall(
     val timestampMillis: Long,
     val number: String?,
     val reason: DecisionReason,
-    val mode: ProtectionMode
+    val mode: ProtectionMode,
+    val ruleLabel: String? = null
 )

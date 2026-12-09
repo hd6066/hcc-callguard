@@ -108,8 +108,8 @@ fun EngineNotice(modifier: Modifier = Modifier) {
             )
             Text(
                 text = "Calls are screened only while protection is ON and HCC CALLGUARD is your " +
-                    "call screening app. Strict mode uses your saved contacts. Smart mode blocks " +
-                    "nothing until whitelist and blacklist management arrives.",
+                    "call screening app. Strict mode uses your saved contacts, whitelist and " +
+                    "blacklist. Smart mode follows the rules you set on the Protection screen.",
                 style = MaterialTheme.typography.bodyMedium
             )
         }
