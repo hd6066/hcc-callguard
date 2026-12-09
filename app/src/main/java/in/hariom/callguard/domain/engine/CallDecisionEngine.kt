@@ -27,7 +27,7 @@ import javax.inject.Inject
  *    Smart:  the enabled lists in the chosen priority order, then firewall number rules,
  *            then optionally block callers that are not in Contacts; otherwise allow.
  * A firewall number rule never blocks a saved contact. Missing Contacts access or a failed
- * lookup never blocks: protection pauses instead.
+ * lookup never blocks: protection pauses instead. Every decision names the rule behind it.
  */
 class CallDecisionEngine @Inject constructor(
     private val contacts: ContactLookupRepository,
@@ -53,7 +53,7 @@ class CallDecisionEngine @Inject constructor(
 
         val trusted = numberRules.findTrusted(valid)
         if (trusted != null && trusted.isEmergency) {
-            return allow(DecisionReason.EMERGENCY_NUMBER, trusted.label)
+            return allow(DecisionReason.EMERGENCY_NUMBER, trusted.label, whitelistId(trusted))
         }
 
         return when (mode) {
@@ -74,7 +74,7 @@ class CallDecisionEngine @Inject constructor(
             firewall.rules.filter { it.enabled && it.type == type }.minByOrNull { it.priority }
         }
         return if (rule != null) {
-            block(DecisionReason.FIREWALL_HIDDEN, rule.name)
+            block(DecisionReason.FIREWALL_HIDDEN, rule.name, "firewall:${rule.id}")
         } else {
             allow(DecisionReason.HIDDEN_NUMBER)
         }
@@ -85,9 +85,13 @@ class CallDecisionEngine @Inject constructor(
         trusted: NumberMatch?
     ): CallDecision {
         val blocked = numberRules.findBlocked(number)
-        if (blocked != null) return block(DecisionReason.BLACKLISTED, blocked.label)
-        if (trusted != null) return allow(DecisionReason.TRUSTED_NUMBER, trusted.label)
-        return decideByContacts(number, DecisionReason.UNSAVED_STRICT)
+        if (blocked != null) {
+            return block(DecisionReason.BLACKLISTED, blocked.label, blacklistId(blocked))
+        }
+        if (trusted != null) {
+            return allow(DecisionReason.TRUSTED_NUMBER, trusted.label, whitelistId(trusted))
+        }
+        return decideByContacts(number, DecisionReason.UNSAVED_STRICT, null, "strict:unsaved")
     }
 
     private suspend fun decideSmart(
@@ -101,13 +105,21 @@ class CallDecisionEngine @Inject constructor(
 
         when (rules.listPriority) {
             ListPriority.BLACKLIST_FIRST -> {
-                if (blocked != null) return block(DecisionReason.BLACKLISTED, blocked.label)
-                if (allowed != null) return allow(DecisionReason.TRUSTED_NUMBER, allowed.label)
+                if (blocked != null) {
+                    return block(DecisionReason.BLACKLISTED, blocked.label, blacklistId(blocked))
+                }
+                if (allowed != null) {
+                    return allow(DecisionReason.TRUSTED_NUMBER, allowed.label, whitelistId(allowed))
+                }
             }
 
             ListPriority.WHITELIST_FIRST -> {
-                if (allowed != null) return allow(DecisionReason.TRUSTED_NUMBER, allowed.label)
-                if (blocked != null) return block(DecisionReason.BLACKLISTED, blocked.label)
+                if (allowed != null) {
+                    return allow(DecisionReason.TRUSTED_NUMBER, allowed.label, whitelistId(allowed))
+                }
+                if (blocked != null) {
+                    return block(DecisionReason.BLACKLISTED, blocked.label, blacklistId(blocked))
+                }
             }
         }
 
@@ -116,12 +128,13 @@ class CallDecisionEngine @Inject constructor(
             return decideByContacts(
                 number = number,
                 unsavedReason = DecisionReason.FIREWALL_RULE,
-                unsavedLabel = firewallRule.name
+                unsavedLabel = firewallRule.name,
+                unsavedRuleId = "firewall:${firewallRule.id}"
             )
         }
 
         if (rules.blockUnknownCallers) {
-            return decideByContacts(number, DecisionReason.UNKNOWN_CALLER_SMART)
+            return decideByContacts(number, DecisionReason.UNKNOWN_CALLER_SMART, null, "smart:unknown")
         }
         return allow(DecisionReason.SMART_NO_RULE_MATCHED)
     }
@@ -129,17 +142,22 @@ class CallDecisionEngine @Inject constructor(
     private suspend fun decideByContacts(
         number: NormalizedNumber.Valid,
         unsavedReason: DecisionReason,
-        unsavedLabel: String? = null
+        unsavedLabel: String?,
+        unsavedRuleId: String?
     ): CallDecision = when (contacts.lookup(number)) {
         is ContactLookupResult.Saved -> allow(DecisionReason.SAVED_CONTACT)
-        ContactLookupResult.NotSaved -> block(unsavedReason, unsavedLabel)
+        ContactLookupResult.NotSaved -> block(unsavedReason, unsavedLabel, unsavedRuleId)
         ContactLookupResult.PermissionMissing -> allow(DecisionReason.CONTACTS_PERMISSION_MISSING)
         ContactLookupResult.Failed -> allow(DecisionReason.LOOKUP_ERROR)
     }
 
-    private fun allow(reason: DecisionReason, label: String? = null) =
-        CallDecision(CallAction.ALLOW, reason, label)
+    private fun blacklistId(match: NumberMatch) = "blacklist:${match.id}"
 
-    private fun block(reason: DecisionReason, label: String? = null) =
-        CallDecision(CallAction.BLOCK, reason, label)
+    private fun whitelistId(match: NumberMatch) = "whitelist:${match.id}"
+
+    private fun allow(reason: DecisionReason, label: String? = null, ruleId: String? = null) =
+        CallDecision(CallAction.ALLOW, reason, label, ruleId)
+
+    private fun block(reason: DecisionReason, label: String? = null, ruleId: String? = null) =
+        CallDecision(CallAction.BLOCK, reason, label, ruleId)
 }

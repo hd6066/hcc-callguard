@@ -30,9 +30,13 @@ enum class DecisionReason {
     }
 }
 
-/** [ruleLabel] names the list entry or firewall rule that caused the decision, if any. */
+/**
+ * [ruleLabel] is the name the user sees; [ruleId] is a stable identifier for the rule that
+ * decided, such as "blacklist:5", "firewall:2", "strict:unsaved" or "smart:unknown".
+ */
 data class CallDecision(
     val action: CallAction,
     val reason: DecisionReason,
-    val ruleLabel: String? = null
+    val ruleLabel: String? = null,
+    val ruleId: String? = null
 )

@@ -24,7 +24,7 @@ import `in`.hariom.callguard.database.entity.TrustedNumberEntity
         ProtectionProfileEntity::class,
         FirewallRuleEntity::class
     ],
-    version = 4,
+    version = 5,
     exportSchema = true
 )
 abstract class CallGuardDatabase : RoomDatabase() {

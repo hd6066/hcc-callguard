@@ -2,6 +2,24 @@
 
 All notable changes are documented here. Format based on Keep a Changelog.
 
+## [0.8.0] - Phase 6
+
+### Added
+- Blocked call history with search, date filters (today, 7 days, 30 days), reason filters,
+  a per-number filter and newest/oldest sorting.
+- Delete one record, clear the whole history (with confirmation).
+- Add a blocked number to the whitelist or blacklist, or unblock it (removes it from the
+  blacklist and adds it to the whitelist), each after an explicit action.
+- CSV export of the filtered history through Android's file picker (no storage permission).
+  Free-text fields are protected against spreadsheet formula injection.
+- Each record stores the rule identifier and, for blacklisted saved contacts, the contact name.
+- Room schema v5 with real migration and indexes on reason and number.
+- Unit tests for the CSV export, date ranges and rule identifiers.
+
+### Notes
+- Only blocked calls are recorded. SIM information is not recorded (not reliably available
+  without READ_PHONE_STATE, which is not requested).
+
 ## [0.7.0] - Phase 5
 
 ### Added

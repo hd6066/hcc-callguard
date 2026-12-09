@@ -15,4 +15,7 @@ interface NumberListRepository {
 interface TrustedNumbersRepository : NumberListRepository
 
 /** The blacklist. The emergency flag is ignored here. */
-interface BlockedNumbersRepository : NumberListRepository
+interface BlockedNumbersRepository : NumberListRepository {
+    /** Removes the number from the blacklist. Returns true if it was there. */
+    suspend fun removeNumber(rawNumber: String): Boolean
+}

@@ -25,6 +25,13 @@ a "test a number" tool and a preview against your saved contacts. Number parsing
 libphonenumber. A firewall rule never blocks a saved contact, whitelisted or emergency
 number. A country calling code comes from the number's prefix and does not prove where the
 caller really is. Hidden-ID rules only work if the carrier reports the caller ID type.
+**Phase 6: blocked call history.** Every call HCC CALLGUARD blocks is recorded on the device
+with the time, number (or "Hidden number"), reason, active mode, the rule that decided and,
+for a blacklisted saved contact, the contact's name. Search, date and reason filters, a
+per-number filter, newest/oldest sorting, delete one or all, add a number to the whitelist
+or blacklist, unblock, and CSV export through Android's file picker. Allowed calls are never
+recorded, no call log permission is used, and SIM information is not recorded because
+Android does not expose it reliably to a screening app without an extra permission.
 Automation, analytics and backup screens show empty states until their phases are built.
 
 Internet access is used only when you tap **Check for updates** in Settings. It is never

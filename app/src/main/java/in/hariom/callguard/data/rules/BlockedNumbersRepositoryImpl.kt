@@ -63,6 +63,15 @@ class BlockedNumbersRepositoryImpl @Inject constructor(
 
     override suspend fun delete(id: Long) = dao.deleteById(id)
 
+    override suspend fun removeNumber(rawNumber: String): Boolean {
+        val number = PhoneNumberNormalizer.normalize(rawNumber) as? NormalizedNumber.Valid
+            ?: return false
+        val matches = dao.findByMatchKey(number.matchKey)
+            .filter { sameNumber(it.normalizedNumber, number) }
+        matches.forEach { dao.deleteById(it.id) }
+        return matches.isNotEmpty()
+    }
+
     private fun BlockedNumberEntity.toEntry() =
         NumberEntry(id, normalizedNumber, label.orEmpty(), isEmergency = false, createdAtMillis)
 }

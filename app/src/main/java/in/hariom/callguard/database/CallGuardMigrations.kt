@@ -71,6 +71,25 @@ object CallGuardMigrations {
         }
     }
 
+    /**
+     * v4 -> v5: rule id and contact name on blocked calls, plus indexes for the history
+     * filters. Existing rows are kept.
+     */
+    val MIGRATION_4_5: Migration = object : Migration(4, 5) {
+        override fun migrate(db: SupportSQLiteDatabase) {
+            db.execSQL("ALTER TABLE `blocked_calls` ADD COLUMN `rule_id` TEXT")
+            db.execSQL("ALTER TABLE `blocked_calls` ADD COLUMN `contact_name` TEXT")
+            db.execSQL(
+                "CREATE INDEX IF NOT EXISTS `index_blocked_calls_reason` " +
+                    "ON `blocked_calls` (`reason`)"
+            )
+            db.execSQL(
+                "CREATE INDEX IF NOT EXISTS `index_blocked_calls_number` " +
+                    "ON `blocked_calls` (`number`)"
+            )
+        }
+    }
+
     /** v3 -> v4: adds the firewall rules table. Existing data is untouched. */
     val MIGRATION_3_4: Migration = object : Migration(3, 4) {
         override fun migrate(db: SupportSQLiteDatabase) {

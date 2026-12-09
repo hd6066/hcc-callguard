@@ -20,6 +20,8 @@ import `in`.hariom.callguard.domain.model.ProtectionMode
 import `in`.hariom.callguard.domain.model.ProtectionState
 import `in`.hariom.callguard.domain.number.PhoneNumberNormalizer
 import `in`.hariom.callguard.domain.repository.BlockedCallRepository
+import `in`.hariom.callguard.domain.repository.ContactLookupRepository
+import `in`.hariom.callguard.domain.repository.ContactLookupResult
 import `in`.hariom.callguard.domain.repository.ProtectionStateRepository
 import javax.inject.Inject
 import kotlinx.coroutines.CancellationException
@@ -46,6 +48,7 @@ class HccCallScreeningService : CallScreeningService() {
     @Inject lateinit var firewallRules: FirewallRuleRepository
     @Inject lateinit var homeRegions: HomeRegionProvider
     @Inject lateinit var repeatedCalls: RepeatedCallTracker
+    @Inject lateinit var contactLookup: ContactLookupRepository
 
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
 
@@ -128,6 +131,17 @@ class HccCallScreeningService : CallScreeningService() {
         )
     }
 
+    /**
+     * Only a blacklisted number can also be a saved contact, so that is the only case where a
+     * name is looked up. It is stored with the record so the history stays readable.
+     */
+    private suspend fun contactNameFor(number: NormalizedNumber, decision: CallDecision): String? {
+        if (decision.reason != DecisionReason.BLACKLISTED || number !is NormalizedNumber.Valid) {
+            return null
+        }
+        return (contactLookup.lookup(number) as? ContactLookupResult.Saved)?.displayName
+    }
+
     private fun presentationOf(details: Call.Details): CallerIdPresentation =
         when (details.handlePresentation) {
             TelecomManager.PRESENTATION_RESTRICTED -> CallerIdPresentation.RESTRICTED
@@ -170,7 +184,9 @@ class HccCallScreeningService : CallScreeningService() {
                     number = number as? NormalizedNumber.Valid,
                     reason = decision.reason,
                     mode = state?.mode ?: ProtectionMode.SMART,
-                    ruleLabel = decision.ruleLabel
+                    ruleLabel = decision.ruleLabel,
+                    ruleId = decision.ruleId,
+                    contactName = contactNameFor(number, decision)
                 )
             }
             when (decision.reason) {

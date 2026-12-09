@@ -7,7 +7,11 @@ import androidx.room.PrimaryKey
 
 @Entity(
     tableName = "blocked_calls",
-    indices = [Index(value = ["timestamp"])]
+    indices = [
+        Index(value = ["timestamp"]),
+        Index(value = ["reason"]),
+        Index(value = ["number"])
+    ]
 )
 data class BlockedCallEntity(
     @PrimaryKey(autoGenerate = true)
@@ -22,5 +26,9 @@ data class BlockedCallEntity(
     @ColumnInfo(name = "mode")
     val mode: String,
     @ColumnInfo(name = "rule_label")
-    val ruleLabel: String? = null
+    val ruleLabel: String? = null,
+    @ColumnInfo(name = "rule_id")
+    val ruleId: String? = null,
+    @ColumnInfo(name = "contact_name")
+    val contactName: String? = null
 )

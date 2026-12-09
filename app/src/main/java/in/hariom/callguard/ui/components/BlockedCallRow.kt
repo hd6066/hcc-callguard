@@ -19,6 +19,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import `in`.hariom.callguard.domain.model.BlockedCall
 import `in`.hariom.callguard.domain.model.DecisionReason
+import `in`.hariom.callguard.domain.model.ProtectionMode
 import `in`.hariom.callguard.ui.theme.StatusRed
 
 val DecisionReason.displayText: String
@@ -42,8 +43,18 @@ val DecisionReason.displayText: String
         DecisionReason.INTERNAL_ERROR -> "Unknown reason"
     }
 
+private val ProtectionMode.shortLabel: String
+    get() = when (this) {
+        ProtectionMode.STRICT -> "Strict"
+        ProtectionMode.SMART -> "Smart"
+    }
+
 @Composable
-fun BlockedCallRow(call: BlockedCall, modifier: Modifier = Modifier) {
+fun BlockedCallRow(
+    call: BlockedCall,
+    modifier: Modifier = Modifier,
+    trailing: (@Composable () -> Unit)? = null
+) {
     val context = LocalContext.current
     val time = remember(call.timestampMillis) {
         DateUtils.formatDateTime(
@@ -52,29 +63,35 @@ fun BlockedCallRow(call: BlockedCall, modifier: Modifier = Modifier) {
             DateUtils.FORMAT_SHOW_DATE or DateUtils.FORMAT_SHOW_TIME or DateUtils.FORMAT_ABBREV_MONTH
         )
     }
+    val title = call.contactName ?: call.number ?: "Hidden number"
+    val reason = call.ruleLabel?.let { "${call.reason.displayText} ($it)" } ?: call.reason.displayText
+    val details = buildString {
+        if (call.contactName != null && call.number != null) append("${call.number} · ")
+        append(call.mode.shortLabel)
+        call.ruleId?.let { append(" · $it") }
+    }
+
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .padding(horizontal = 16.dp, vertical = 12.dp),
+            .padding(start = 16.dp, top = 12.dp, bottom = 12.dp, end = if (trailing == null) 16.dp else 4.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         Icon(imageVector = Icons.Filled.Block, contentDescription = null, tint = StatusRed)
         Column(modifier = Modifier.weight(1f)) {
+            Text(text = title, style = MaterialTheme.typography.titleMedium)
             Text(
-                text = call.number ?: "Hidden number",
-                style = MaterialTheme.typography.titleMedium
-            )
-            Text(
-                text = call.ruleLabel?.let { "${call.reason.displayText} ($it)" } ?: call.reason.displayText,
+                text = reason,
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
+            Text(
+                text = "$time · $details",
+                style = MaterialTheme.typography.labelMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
         }
-        Text(
-            text = time,
-            style = MaterialTheme.typography.labelMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant
-        )
+        trailing?.invoke()
     }
 }

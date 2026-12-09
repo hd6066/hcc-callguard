@@ -29,7 +29,8 @@ object DatabaseModule {
             .addMigrations(
                 CallGuardMigrations.MIGRATION_1_2,
                 CallGuardMigrations.MIGRATION_2_3,
-                CallGuardMigrations.MIGRATION_3_4
+                CallGuardMigrations.MIGRATION_3_4,
+                CallGuardMigrations.MIGRATION_4_5
             )
             .build()
 
