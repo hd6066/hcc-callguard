@@ -33,5 +33,5 @@ object NumberInfoParser {
     }
 
     fun isKnownCallingCode(code: Int): Boolean =
-        util.getRegionCodeForCountryCode(code) != PhoneNumberUtil.UNKNOWN_REGION
+        util.getRegionCodeForCountryCode(code) != "ZZ"
 }
