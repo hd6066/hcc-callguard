@@ -19,7 +19,12 @@ themes and a selectable accent color. Dangerous permission requested: READ_CONTA
 **Phase 4: protection rules.** Whitelist and blacklist management (add manually or from
 Contacts, edit, delete, search, sort, duplicate detection), emergency numbers that are
 always allowed, Smart mode rule toggles and list priority, and saved protection profiles.
-Hidden or invalid numbers are always allowed for now (firewall rules arrive in Phase 5).
+**Phase 5: advanced firewall.** Prefix, country calling code, international, custom
+pattern, repeated-caller and hidden caller ID rules, each with its own switch and priority,
+a "test a number" tool and a preview against your saved contacts. Number parsing uses
+libphonenumber. A firewall rule never blocks a saved contact, whitelisted or emergency
+number. A country calling code comes from the number's prefix and does not prove where the
+caller really is. Hidden-ID rules only work if the carrier reports the caller ID type.
 Automation, analytics and backup screens show empty states until their phases are built.
 
 Internet access is used only when you tap **Check for updates** in Settings. It is never

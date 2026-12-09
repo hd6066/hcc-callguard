@@ -4,7 +4,13 @@ import android.telecom.Call
 import android.telecom.CallScreeningService
 import android.telecom.TelecomManager
 import dagger.hilt.android.AndroidEntryPoint
+import `in`.hariom.callguard.data.region.HomeRegionProvider
 import `in`.hariom.callguard.domain.engine.CallDecisionEngine
+import `in`.hariom.callguard.domain.firewall.CallerIdPresentation
+import `in`.hariom.callguard.domain.firewall.FirewallInput
+import `in`.hariom.callguard.domain.firewall.FirewallRuleType
+import `in`.hariom.callguard.domain.firewall.RepeatedCallTracker
+import `in`.hariom.callguard.domain.repository.FirewallRuleRepository
 import `in`.hariom.callguard.domain.engine.RecentCallGuard
 import `in`.hariom.callguard.domain.model.CallAction
 import `in`.hariom.callguard.domain.model.CallDecision
@@ -37,6 +43,9 @@ class HccCallScreeningService : CallScreeningService() {
     @Inject lateinit var blockedCalls: BlockedCallRepository
     @Inject lateinit var recentCalls: RecentCallGuard
     @Inject lateinit var notifier: ProtectionNotifier
+    @Inject lateinit var firewallRules: FirewallRuleRepository
+    @Inject lateinit var homeRegions: HomeRegionProvider
+    @Inject lateinit var repeatedCalls: RepeatedCallTracker
 
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
 
@@ -70,7 +79,8 @@ class HccCallScreeningService : CallScreeningService() {
                     number = number,
                     enabled = current.enabled,
                     mode = current.mode,
-                    rules = current.rules
+                    rules = current.rules,
+                    firewall = buildFirewallInput(current.enabled, number, details)
                 )
             } ?: CallDecision(CallAction.ALLOW, DecisionReason.SCREENING_TIMEOUT)
         } catch (error: CancellationException) {
@@ -84,6 +94,47 @@ class HccCallScreeningService : CallScreeningService() {
         respond(details, decision)
         afterResponse(decision, number, state)
     }
+
+    /**
+     * Only loads firewall data when protection is ON and rules exist. Repeated-caller counts
+     * are kept in memory only, and only while a repeated-caller rule is enabled.
+     */
+    private suspend fun buildFirewallInput(
+        enabled: Boolean,
+        number: NormalizedNumber,
+        details: Call.Details
+    ): FirewallInput {
+        if (!enabled || details.callDirection != Call.Details.DIRECTION_INCOMING) {
+            return FirewallInput()
+        }
+        val rules = firewallRules.enabledRules()
+        if (rules.isEmpty()) return FirewallInput()
+
+        val now = System.currentTimeMillis()
+        val callTimes = if (
+            number is NormalizedNumber.Valid &&
+            rules.any { it.type == FirewallRuleType.REPEATED_CALLER }
+        ) {
+            repeatedCalls.record(number.canonical, now)
+        } else {
+            emptyList()
+        }
+        return FirewallInput(
+            rules = rules,
+            homeRegion = homeRegions.region(),
+            presentation = presentationOf(details),
+            callTimesMillis = callTimes,
+            nowMillis = now
+        )
+    }
+
+    private fun presentationOf(details: Call.Details): CallerIdPresentation =
+        when (details.handlePresentation) {
+            TelecomManager.PRESENTATION_RESTRICTED -> CallerIdPresentation.RESTRICTED
+            TelecomManager.PRESENTATION_UNKNOWN -> CallerIdPresentation.UNKNOWN
+            TelecomManager.PRESENTATION_PAYPHONE -> CallerIdPresentation.PAYPHONE
+            else -> CallerIdPresentation.ALLOWED
+        }
 
     private fun extractNumber(details: Call.Details): NormalizedNumber {
         if (details.handlePresentation != TelecomManager.PRESENTATION_ALLOWED) {
@@ -132,7 +183,8 @@ class HccCallScreeningService : CallScreeningService() {
 
                 DecisionReason.SAVED_CONTACT,
                 DecisionReason.UNSAVED_STRICT,
-                DecisionReason.UNKNOWN_CALLER_SMART -> {
+                DecisionReason.UNKNOWN_CALLER_SMART,
+                DecisionReason.FIREWALL_RULE -> {
                     if (state?.pauseNotified == true) {
                         protectionStateRepository.setPauseNotified(false)
                     }

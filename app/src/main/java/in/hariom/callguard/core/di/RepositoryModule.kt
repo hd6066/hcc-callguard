@@ -20,6 +20,8 @@ import `in`.hariom.callguard.data.rules.BlockedNumbersRepositoryImpl
 import `in`.hariom.callguard.data.rules.TrustedNumbersRepositoryImpl
 import `in`.hariom.callguard.data.settings.SmartRulesRepositoryImpl
 import `in`.hariom.callguard.domain.repository.BlockedNumbersRepository
+import `in`.hariom.callguard.data.firewall.FirewallRuleRepositoryImpl
+import `in`.hariom.callguard.domain.repository.FirewallRuleRepository
 import `in`.hariom.callguard.domain.repository.ProfileRepository
 import `in`.hariom.callguard.domain.repository.SmartRulesRepository
 import `in`.hariom.callguard.domain.repository.TrustedNumbersRepository
@@ -77,4 +79,10 @@ abstract class RepositoryModule {
     @Binds
     @Singleton
     abstract fun bindProfileRepository(impl: ProfileRepositoryImpl): ProfileRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindFirewallRuleRepository(
+        impl: FirewallRuleRepositoryImpl
+    ): FirewallRuleRepository
 }

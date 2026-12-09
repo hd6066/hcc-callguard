@@ -15,8 +15,8 @@ android {
         minSdk = 29
         targetSdk = 35
         // CI passes -PversionCode and -PversionName; local builds use these defaults.
-        versionCode = (project.findProperty("versionCode") as? String)?.toIntOrNull() ?: 6
-        versionName = (project.findProperty("versionName") as? String) ?: "0.6.0"
+        versionCode = (project.findProperty("versionCode") as? String)?.toIntOrNull() ?: 7
+        versionName = (project.findProperty("versionName") as? String) ?: "0.7.0"
     }
 
     // Signing material comes only from environment variables (GitHub Secrets in CI).
@@ -91,6 +91,7 @@ dependencies {
 
     implementation(libs.androidx.datastore.preferences)
     implementation(libs.androidx.work.runtime.ktx)
+    implementation(libs.libphonenumber)
 
     testImplementation(libs.junit)
     testImplementation("org.json:json:20240303")

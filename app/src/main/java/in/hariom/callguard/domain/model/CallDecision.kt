@@ -16,6 +16,8 @@ enum class DecisionReason {
     SAVED_CONTACT,
     UNSAVED_STRICT,
     UNKNOWN_CALLER_SMART,
+    FIREWALL_RULE,
+    FIREWALL_HIDDEN,
     SMART_NO_RULE_MATCHED,
     CONTACTS_PERMISSION_MISSING,
     LOOKUP_ERROR,
@@ -28,7 +30,7 @@ enum class DecisionReason {
     }
 }
 
-/** [ruleLabel] names the list entry that caused the decision, when there is one. */
+/** [ruleLabel] names the list entry or firewall rule that caused the decision, if any. */
 data class CallDecision(
     val action: CallAction,
     val reason: DecisionReason,

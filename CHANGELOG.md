@@ -2,6 +2,24 @@
 
 All notable changes are documented here. Format based on Keep a Changelog.
 
+## [0.7.0] - Phase 5
+
+### Added
+- Firewall rules: prefix, country calling code, international, custom pattern
+  (digits, X wildcard, trailing *), repeated caller, private caller ID, unavailable caller ID.
+- Per-rule enable switch, priority (move up or down), edit and delete.
+- "Test a number" tool and a preview that counts how many saved contacts a rule matches.
+- libphonenumber for international number parsing; home country taken from the SIM or locale.
+- Rules never block saved contacts, whitelisted or emergency numbers. Without Contacts
+  access, number rules cannot run (calls are allowed) and the Firewall screen says so.
+- Repeated-caller counts live in memory only and only while such a rule is enabled.
+- Room schema v4 (firewall_rules) with a real migration.
+- Unit tests for every rule type, the validator, the tracker and the engine integration.
+
+### Notes
+- Strict mode only uses the caller-ID rules; it already blocks every unsaved number.
+- Country codes come from the number prefix and do not prove where a caller is.
+
 ## [0.6.0] - Phase 4
 
 ### Added

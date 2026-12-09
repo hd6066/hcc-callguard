@@ -27,6 +27,8 @@ val DecisionReason.displayText: String
         DecisionReason.UNSAVED_STRICT -> "Not in your contacts (Strict mode)"
         DecisionReason.EMERGENCY_NUMBER -> "Emergency number"
         DecisionReason.UNKNOWN_CALLER_SMART -> "Not in your contacts (Smart rule)"
+        DecisionReason.FIREWALL_RULE -> "Firewall rule"
+        DecisionReason.FIREWALL_HIDDEN -> "Firewall rule for hidden caller ID"
         DecisionReason.PROTECTION_OFF -> "Protection was off"
         DecisionReason.NOT_INCOMING_CALL -> "Not an incoming call"
         DecisionReason.HIDDEN_NUMBER -> "Hidden number"

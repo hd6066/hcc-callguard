@@ -70,4 +70,22 @@ object CallGuardMigrations {
             )
         }
     }
+
+    /** v3 -> v4: adds the firewall rules table. Existing data is untouched. */
+    val MIGRATION_3_4: Migration = object : Migration(3, 4) {
+        override fun migrate(db: SupportSQLiteDatabase) {
+            db.execSQL(
+                "CREATE TABLE IF NOT EXISTS `firewall_rules` (" +
+                    "`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, " +
+                    "`name` TEXT NOT NULL, " +
+                    "`type` TEXT NOT NULL, " +
+                    "`rule_value` TEXT NOT NULL, " +
+                    "`threshold` INTEGER NOT NULL, " +
+                    "`window_minutes` INTEGER NOT NULL, " +
+                    "`enabled` INTEGER NOT NULL, " +
+                    "`priority` INTEGER NOT NULL, " +
+                    "`created_at` INTEGER NOT NULL)"
+            )
+        }
+    }
 }
