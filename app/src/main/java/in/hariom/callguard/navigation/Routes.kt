@@ -5,6 +5,7 @@ object Routes {
     const val ONBOARDING = "onboarding"
     const val SETUP = "setup"
     const val UPDATE = "update"
+    const val WHATSAPP = "whatsapp"
 
     // Bottom navigation tabs
     const val DASHBOARD = "dashboard"

@@ -21,7 +21,9 @@ import `in`.hariom.callguard.data.rules.TrustedNumbersRepositoryImpl
 import `in`.hariom.callguard.data.settings.SmartRulesRepositoryImpl
 import `in`.hariom.callguard.domain.repository.BlockedNumbersRepository
 import `in`.hariom.callguard.data.firewall.FirewallRuleRepositoryImpl
+import `in`.hariom.callguard.data.whatsapp.WhatsAppSettingsRepositoryImpl
 import `in`.hariom.callguard.domain.repository.FirewallRuleRepository
+import `in`.hariom.callguard.domain.repository.WhatsAppSettingsRepository
 import `in`.hariom.callguard.domain.repository.ProfileRepository
 import `in`.hariom.callguard.domain.repository.SmartRulesRepository
 import `in`.hariom.callguard.domain.repository.TrustedNumbersRepository
@@ -85,4 +87,10 @@ abstract class RepositoryModule {
     abstract fun bindFirewallRuleRepository(
         impl: FirewallRuleRepositoryImpl
     ): FirewallRuleRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindWhatsAppSettingsRepository(
+        impl: WhatsAppSettingsRepositoryImpl
+    ): WhatsAppSettingsRepository
 }

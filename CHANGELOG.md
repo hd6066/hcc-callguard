@@ -2,6 +2,25 @@
 
 All notable changes are documented here. Format based on Keep a Changelog.
 
+## [0.9.0] - WhatsApp management
+
+### Added
+- Optional WhatsApp screen (Protection, WhatsApp). Off by default.
+- Hides message notifications from unknown senders and tries to press WhatsApp's Decline
+  button on calls from unknown senders, using the same engine as phone calls (mode, whitelist,
+  blacklist, emergency numbers, firewall rules, saved contacts).
+- Only WhatsApp and WhatsApp Business notifications are looked at. Group chats, group
+  summaries, ongoing calls and every other app are ignored. Message text is never read.
+- Editable Decline button words, because WhatsApp's wording depends on language and version.
+- Counters and a last-event line for checking that it works; no sender data is stored.
+- Notification access status with steps for Android's restricted-settings block.
+- Unit tests for the notification classifier, sender detection and Decline button lookup.
+
+### Notes
+- Messages cannot be blocked and calls cannot be rejected through Android; this only hides
+  notifications and presses a button WhatsApp provides, which can stop working after a
+  WhatsApp update. Senders shown as a saved name are treated as known and left alone.
+
 ## [0.8.0] - Phase 6
 
 ### Added

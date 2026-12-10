@@ -36,6 +36,7 @@ import `in`.hariom.callguard.features.settings.SettingsScreen
 import `in`.hariom.callguard.features.setup.SetupWizardScreen
 import `in`.hariom.callguard.features.splash.SplashScreen
 import `in`.hariom.callguard.features.update.AppUpdateScreen
+import `in`.hariom.callguard.features.whatsapp.WhatsAppScreen
 import `in`.hariom.callguard.features.whitelist.WhitelistScreen
 
 @Composable
@@ -124,6 +125,7 @@ fun AppNavHost(navController: NavHostController = rememberNavController()) {
             composable(Routes.PRIVACY) { PrivacySecurityScreen(onBack = goBack) }
             composable(Routes.ABOUT) { AboutScreen(onBack = goBack) }
             composable(Routes.UPDATE) { AppUpdateScreen(onBack = goBack) }
+            composable(Routes.WHATSAPP) { WhatsAppScreen(onBack = goBack) }
         }
     }
 }

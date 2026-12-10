@@ -32,6 +32,12 @@ per-number filter, newest/oldest sorting, delete one or all, add a number to the
 or blacklist, unblock, and CSV export through Android's file picker. Allowed calls are never
 recorded, no call log permission is used, and SIM information is not recorded because
 Android does not expose it reliably to a screening app without an extra permission.
+**WhatsApp (optional, off by default).** With Notification access turned on by you, HCC
+CALLGUARD can hide message notifications from unknown WhatsApp senders and try to press
+WhatsApp's own Decline button on their calls, using the same rules as phone calls. It cannot
+block WhatsApp messages or calls, because they do not pass through Android's call screening.
+It only looks at WhatsApp notifications, reads the sender and type, never the message text,
+and stores nothing but counters.
 Automation, analytics and backup screens show empty states until their phases are built.
 
 Internet access is used only when you tap **Check for updates** in Settings. It is never

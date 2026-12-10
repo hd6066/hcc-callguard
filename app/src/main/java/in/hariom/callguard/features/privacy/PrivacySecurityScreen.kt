@@ -49,7 +49,8 @@ fun PrivacySecurityScreen(onBack: () -> Unit) {
                     Text(
                         text = "HCC CALLGUARD stores your app preferences, your trusted and " +
                             "blocked numbers, and a list of calls it blocked. All of this stays " +
-                            "on this device and is never uploaded.",
+                            "on this device and is never uploaded. If you turn on WhatsApp management, only the " +
+                            "sender and type of WhatsApp notifications are read, never the message text.",
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )

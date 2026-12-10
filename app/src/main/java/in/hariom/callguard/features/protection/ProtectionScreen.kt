@@ -14,6 +14,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Block
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Lock
+import androidx.compose.material.icons.filled.Notifications
 import androidx.compose.material.icons.filled.Schedule
 import androidx.compose.material.icons.filled.Security
 import androidx.compose.material.icons.filled.Tune
@@ -130,6 +131,12 @@ fun ProtectionScreen(
                 title = "Automation",
                 subtitle = "Schedules and temporary protection",
                 onClick = { onOpenScreen(Routes.AUTOMATION) }
+            )
+            NavRow(
+                icon = Icons.Filled.Notifications,
+                title = "WhatsApp",
+                subtitle = "Hide messages and decline calls from unknown senders",
+                onClick = { onOpenScreen(Routes.WHATSAPP) }
             )
         }
     }

@@ -15,6 +15,9 @@ object SettingsIntents {
         )
 
     fun defaultApps(): Intent = Intent(Settings.ACTION_MANAGE_DEFAULT_APPS_SETTINGS)
+
+    fun notificationListenerSettings(): Intent =
+        Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS)
 }
 
 /** Opens a settings screen; falls back, and never crashes if the screen does not exist. */

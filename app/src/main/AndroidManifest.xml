@@ -32,6 +32,18 @@
             </intent-filter>
         </activity>
 
+        <!-- Lets the user choose to manage WhatsApp notifications. Only used after the user
+             turns on Notification access for this app in Android settings. -->
+        <service
+            android:name=".service.WhatsAppNotificationService"
+            android:exported="true"
+            android:label="@string/app_name"
+            android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
+            <intent-filter>
+                <action android:name="android.service.notification.NotificationListenerService" />
+            </intent-filter>
+        </service>
+
         <!-- Hands a downloaded update to Android's installer. -->
         <provider
             android:name="androidx.core.content.FileProvider"
