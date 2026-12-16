@@ -38,7 +38,14 @@ WhatsApp's own Decline button on their calls, using the same rules as phone call
 block WhatsApp messages or calls, because they do not pass through Android's call screening.
 It only looks at WhatsApp notifications, reads the sender and type, never the message text,
 and stores nothing but counters.
-Automation, analytics and backup screens show empty states until their phases are built.
+**Phase 7: automation.** Schedules (selected weekdays, start and end time, Strict or Smart,
+optionally a saved profile), one-tap temporary protection, and temporary trusted numbers that
+expire. A schedule switches protection ON when its window starts and puts back what you had
+when it ends. If you change protection yourself during a window, that choice is respected
+until the window ends. Schedules use WorkManager, are restored after a restart, a time zone
+or clock change and an update, and are also re-checked at every incoming call, because Android
+may delay background work (battery saver, Doze). Analytics and backup screens show empty
+states until their phases are built.
 
 Internet access is used only when you tap **Check for updates** in Settings. It is never
 used to screen calls and no personal data is sent. Library components (for example

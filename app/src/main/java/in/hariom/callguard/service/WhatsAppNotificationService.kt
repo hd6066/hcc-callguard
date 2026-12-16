@@ -6,6 +6,7 @@ import android.service.notification.NotificationListenerService
 import android.service.notification.StatusBarNotification
 import dagger.hilt.android.AndroidEntryPoint
 import `in`.hariom.callguard.data.region.HomeRegionProvider
+import `in`.hariom.callguard.domain.automation.AutomationReconciler
 import `in`.hariom.callguard.domain.engine.CallDecisionEngine
 import `in`.hariom.callguard.domain.firewall.FirewallInput
 import `in`.hariom.callguard.domain.model.CallAction
@@ -42,6 +43,7 @@ class WhatsAppNotificationService : NotificationListenerService() {
     @Inject lateinit var firewallRules: FirewallRuleRepository
     @Inject lateinit var homeRegions: HomeRegionProvider
     @Inject lateinit var whatsAppSettings: WhatsAppSettingsRepository
+    @Inject lateinit var automation: AutomationReconciler
 
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
     private val declineAttempts = ConcurrentHashMap<String, Long>()
@@ -164,6 +166,13 @@ class WhatsAppNotificationService : NotificationListenerService() {
 
     /** Same rules as phone calls: mode, emergency numbers, lists, firewall and saved contacts. */
     private suspend fun decideFor(number: NormalizedNumber.Valid): CallDecision {
+        try {
+            automation.reconcile()
+        } catch (error: CancellationException) {
+            throw error
+        } catch (error: Exception) {
+            // Automation must never stop a notification from being handled.
+        }
         val state = protectionStateRepository.get()
         val rules = if (state.enabled) firewallRules.enabledRules() else emptyList()
         return engine.decide(

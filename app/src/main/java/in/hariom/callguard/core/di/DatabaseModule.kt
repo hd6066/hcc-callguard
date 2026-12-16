@@ -12,6 +12,8 @@ import `in`.hariom.callguard.database.CallGuardMigrations
 import `in`.hariom.callguard.database.dao.AppMetaDao
 import `in`.hariom.callguard.database.dao.BlockedCallDao
 import `in`.hariom.callguard.database.dao.FirewallRuleDao
+import `in`.hariom.callguard.database.dao.ScheduleDao
+import `in`.hariom.callguard.database.dao.TemporaryExceptionDao
 import `in`.hariom.callguard.database.dao.ProfileDao
 import `in`.hariom.callguard.database.dao.BlockedNumberDao
 import `in`.hariom.callguard.database.dao.TrustedNumberDao
@@ -30,7 +32,8 @@ object DatabaseModule {
                 CallGuardMigrations.MIGRATION_1_2,
                 CallGuardMigrations.MIGRATION_2_3,
                 CallGuardMigrations.MIGRATION_3_4,
-                CallGuardMigrations.MIGRATION_4_5
+                CallGuardMigrations.MIGRATION_4_5,
+                CallGuardMigrations.MIGRATION_5_6
             )
             .build()
 
@@ -55,4 +58,11 @@ object DatabaseModule {
     @Provides
     fun provideFirewallRuleDao(database: CallGuardDatabase): FirewallRuleDao =
         database.firewallRuleDao()
+
+    @Provides
+    fun provideScheduleDao(database: CallGuardDatabase): ScheduleDao = database.scheduleDao()
+
+    @Provides
+    fun provideTemporaryExceptionDao(database: CallGuardDatabase): TemporaryExceptionDao =
+        database.temporaryExceptionDao()
 }

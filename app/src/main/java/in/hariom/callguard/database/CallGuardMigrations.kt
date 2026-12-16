@@ -90,6 +90,41 @@ object CallGuardMigrations {
         }
     }
 
+    /** v5 -> v6: schedules and temporary trusted numbers. Existing data is untouched. */
+    val MIGRATION_5_6: Migration = object : Migration(5, 6) {
+        override fun migrate(db: SupportSQLiteDatabase) {
+            db.execSQL(
+                "CREATE TABLE IF NOT EXISTS `schedules` (" +
+                    "`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, " +
+                    "`name` TEXT NOT NULL, " +
+                    "`days_mask` INTEGER NOT NULL, " +
+                    "`start_minute` INTEGER NOT NULL, " +
+                    "`end_minute` INTEGER NOT NULL, " +
+                    "`mode` TEXT NOT NULL, " +
+                    "`profile_id` INTEGER, " +
+                    "`enabled` INTEGER NOT NULL, " +
+                    "`created_at` INTEGER NOT NULL)"
+            )
+            db.execSQL(
+                "CREATE TABLE IF NOT EXISTS `temporary_exceptions` (" +
+                    "`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, " +
+                    "`normalized_number` TEXT NOT NULL, " +
+                    "`match_key` TEXT NOT NULL, " +
+                    "`label` TEXT, " +
+                    "`expires_at` INTEGER NOT NULL, " +
+                    "`created_at` INTEGER NOT NULL)"
+            )
+            db.execSQL(
+                "CREATE INDEX IF NOT EXISTS `index_temporary_exceptions_match_key` " +
+                    "ON `temporary_exceptions` (`match_key`)"
+            )
+            db.execSQL(
+                "CREATE INDEX IF NOT EXISTS `index_temporary_exceptions_expires_at` " +
+                    "ON `temporary_exceptions` (`expires_at`)"
+            )
+        }
+    }
+
     /** v3 -> v4: adds the firewall rules table. Existing data is untouched. */
     val MIGRATION_3_4: Migration = object : Migration(3, 4) {
         override fun migrate(db: SupportSQLiteDatabase) {

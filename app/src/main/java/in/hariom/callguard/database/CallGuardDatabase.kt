@@ -9,7 +9,11 @@ import `in`.hariom.callguard.database.dao.TrustedNumberDao
 import `in`.hariom.callguard.database.entity.AppMetaEntity
 import `in`.hariom.callguard.database.dao.FirewallRuleDao
 import `in`.hariom.callguard.database.dao.ProfileDao
+import `in`.hariom.callguard.database.dao.ScheduleDao
+import `in`.hariom.callguard.database.dao.TemporaryExceptionDao
 import `in`.hariom.callguard.database.entity.FirewallRuleEntity
+import `in`.hariom.callguard.database.entity.ScheduleEntity
+import `in`.hariom.callguard.database.entity.TemporaryExceptionEntity
 import `in`.hariom.callguard.database.entity.BlockedCallEntity
 import `in`.hariom.callguard.database.entity.ProtectionProfileEntity
 import `in`.hariom.callguard.database.entity.BlockedNumberEntity
@@ -22,9 +26,11 @@ import `in`.hariom.callguard.database.entity.TrustedNumberEntity
         BlockedNumberEntity::class,
         BlockedCallEntity::class,
         ProtectionProfileEntity::class,
-        FirewallRuleEntity::class
+        FirewallRuleEntity::class,
+        ScheduleEntity::class,
+        TemporaryExceptionEntity::class
     ],
-    version = 5,
+    version = 6,
     exportSchema = true
 )
 abstract class CallGuardDatabase : RoomDatabase() {
@@ -34,6 +40,8 @@ abstract class CallGuardDatabase : RoomDatabase() {
     abstract fun blockedCallDao(): BlockedCallDao
     abstract fun profileDao(): ProfileDao
     abstract fun firewallRuleDao(): FirewallRuleDao
+    abstract fun scheduleDao(): ScheduleDao
+    abstract fun temporaryExceptionDao(): TemporaryExceptionDao
 
     companion object {
         const val NAME = "hcc_callguard.db"

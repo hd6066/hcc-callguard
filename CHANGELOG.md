@@ -2,6 +2,26 @@
 
 All notable changes are documented here. Format based on Keep a Changelog.
 
+## [0.10.0] - Phase 7
+
+### Added
+- Automation screen: schedules with weekdays, start and end time (also overnight), Strict or
+  Smart mode or a saved profile; create, edit, delete, enable or disable, next start shown.
+- Temporary protection for 30 minutes to 8 hours, in Strict or Smart mode.
+- Temporary trusted numbers that expire after 1 hour, 4 hours, 24 hours or 7 days.
+- A schedule turns protection ON for its window and restores the previous state afterwards.
+  A manual change during the window is detected and never overridden.
+- WorkManager scheduling, with recovery after restart, time zone or clock changes, app update
+  and delayed work (the state is also checked at every incoming call and when the app opens).
+- Dashboard banner while automation is active.
+- RECEIVE_BOOT_COMPLETED permission (normal, no prompt) for restoring schedules.
+- Room schema v6 with real migration. Unit tests for the schedule calculator and the
+  automation rules (manual override, restore, profiles, temporary protection).
+
+### Notes
+- Android may delay WorkManager by minutes or more; exact alarms are not used because they
+  need a special permission. Calls are always screened with the state the schedules require.
+
 ## [0.9.0] - WhatsApp management
 
 ### Added

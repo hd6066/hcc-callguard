@@ -22,7 +22,15 @@ import `in`.hariom.callguard.data.settings.SmartRulesRepositoryImpl
 import `in`.hariom.callguard.domain.repository.BlockedNumbersRepository
 import `in`.hariom.callguard.data.firewall.FirewallRuleRepositoryImpl
 import `in`.hariom.callguard.data.whatsapp.WhatsAppSettingsRepositoryImpl
+import `in`.hariom.callguard.data.automation.AutomationStateRepositoryImpl
+import `in`.hariom.callguard.data.automation.ProtectionControllerImpl
+import `in`.hariom.callguard.data.automation.ScheduleRepositoryImpl
+import `in`.hariom.callguard.data.automation.TemporaryExceptionRepositoryImpl
+import `in`.hariom.callguard.domain.automation.ProtectionController
+import `in`.hariom.callguard.domain.repository.AutomationStateRepository
 import `in`.hariom.callguard.domain.repository.FirewallRuleRepository
+import `in`.hariom.callguard.domain.repository.ScheduleRepository
+import `in`.hariom.callguard.domain.repository.TemporaryExceptionRepository
 import `in`.hariom.callguard.domain.repository.WhatsAppSettingsRepository
 import `in`.hariom.callguard.domain.repository.ProfileRepository
 import `in`.hariom.callguard.domain.repository.SmartRulesRepository
@@ -93,4 +101,24 @@ abstract class RepositoryModule {
     abstract fun bindWhatsAppSettingsRepository(
         impl: WhatsAppSettingsRepositoryImpl
     ): WhatsAppSettingsRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindScheduleRepository(impl: ScheduleRepositoryImpl): ScheduleRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindTemporaryExceptionRepository(
+        impl: TemporaryExceptionRepositoryImpl
+    ): TemporaryExceptionRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindAutomationStateRepository(
+        impl: AutomationStateRepositoryImpl
+    ): AutomationStateRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindProtectionController(impl: ProtectionControllerImpl): ProtectionController
 }

@@ -29,6 +29,7 @@ import `in`.hariom.callguard.features.protection.ProtectionViewModel
 import `in`.hariom.callguard.features.setup.SetupViewModel
 import `in`.hariom.callguard.ui.components.OnActivityResume
 import `in`.hariom.callguard.domain.model.StrictModePolicy
+import `in`.hariom.callguard.features.automation.AutomationBanner
 import `in`.hariom.callguard.ui.components.BlockedCallRow
 import `in`.hariom.callguard.ui.components.ProtectionPausedCard
 import `in`.hariom.callguard.ui.components.ReadinessCard
@@ -88,6 +89,8 @@ fun DashboardScreen(
             if (StrictModePolicy.isPausedByMissingContacts(state.enabled, state.mode, readiness)) {
                 ProtectionPausedCard(onOpenSetup = onOpenSetup)
             }
+
+            AutomationBanner(onOpen = { onOpenScreen(Routes.AUTOMATION) })
 
             EngineNotice()
 

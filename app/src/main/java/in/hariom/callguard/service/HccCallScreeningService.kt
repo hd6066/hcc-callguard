@@ -5,6 +5,7 @@ import android.telecom.CallScreeningService
 import android.telecom.TelecomManager
 import dagger.hilt.android.AndroidEntryPoint
 import `in`.hariom.callguard.data.region.HomeRegionProvider
+import `in`.hariom.callguard.domain.automation.AutomationReconciler
 import `in`.hariom.callguard.domain.engine.CallDecisionEngine
 import `in`.hariom.callguard.domain.firewall.CallerIdPresentation
 import `in`.hariom.callguard.domain.firewall.FirewallInput
@@ -49,6 +50,7 @@ class HccCallScreeningService : CallScreeningService() {
     @Inject lateinit var homeRegions: HomeRegionProvider
     @Inject lateinit var repeatedCalls: RepeatedCallTracker
     @Inject lateinit var contactLookup: ContactLookupRepository
+    @Inject lateinit var automation: AutomationReconciler
 
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
 
@@ -75,6 +77,7 @@ class HccCallScreeningService : CallScreeningService() {
         var decision = CallDecision(CallAction.ALLOW, DecisionReason.INTERNAL_ERROR)
         try {
             decision = withTimeoutOrNull(DECISION_TIMEOUT_MILLIS) {
+                reconcileAutomation()
                 val current = protectionStateRepository.get()
                 state = current
                 engine.decide(
@@ -140,6 +143,20 @@ class HccCallScreeningService : CallScreeningService() {
             return null
         }
         return (contactLookup.lookup(number) as? ContactLookupResult.Saved)?.displayName
+    }
+
+    /**
+     * A schedule may have started or ended while Android was delaying background work. Checking
+     * here means a call is always screened with the state the schedules say should apply now.
+     */
+    private suspend fun reconcileAutomation() {
+        try {
+            automation.reconcile()
+        } catch (error: CancellationException) {
+            throw error
+        } catch (error: Exception) {
+            // Automation must never stop a call from being screened.
+        }
     }
 
     private fun presentationOf(details: Call.Details): CallerIdPresentation =
