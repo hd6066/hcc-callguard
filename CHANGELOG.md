@@ -2,6 +2,21 @@
 
 All notable changes are documented here. Format based on Keep a Changelog.
 
+## [0.11.0] - Phase 8
+
+### Added
+- Analytics tab built from real data: totals for today, 7 days, 30 days and all time.
+- Daily (14 days), weekly (8 weeks) and monthly (6 months) bar chart, bucketed in your
+  own time zone.
+- Blocking reasons with counts and shares, Strict versus Smart, hidden numbers, and the five
+  most frequently blocked numbers, filtered by All time, Today, 7 days or 30 days.
+- Dashboard Statistics preview shows the last 7 days instead of a placeholder.
+- Aggregation done in SQL (GROUP BY) on indexed columns; no schema change.
+- Unit tests for the bucketing, time zone handling and percentages.
+
+### Notes
+- Only calls blocked on this device are counted. Nothing is estimated or filled in.
+
 ## [0.10.0] - Phase 7
 
 ### Added

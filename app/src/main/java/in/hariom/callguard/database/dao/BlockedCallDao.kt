@@ -62,6 +62,32 @@ interface BlockedCallDao {
         query: String
     ): Flow<Int>
 
+    @Query(
+        "SELECT reason AS reason, COUNT(*) AS total FROM blocked_calls " +
+            "WHERE timestamp >= :fromMillis GROUP BY reason ORDER BY total DESC"
+    )
+    fun observeReasonCounts(fromMillis: Long): Flow<List<ReasonCountRow>>
+
+    @Query(
+        "SELECT mode AS mode, COUNT(*) AS total FROM blocked_calls " +
+            "WHERE timestamp >= :fromMillis GROUP BY mode"
+    )
+    fun observeModeCounts(fromMillis: Long): Flow<List<ModeCountRow>>
+
+    @Query("SELECT COUNT(*) FROM blocked_calls WHERE timestamp >= :fromMillis AND number IS NULL")
+    fun observeHiddenCount(fromMillis: Long): Flow<Int>
+
+    @Query(
+        "SELECT number AS number, MAX(contact_name) AS contactName, COUNT(*) AS total, " +
+            "MAX(timestamp) AS lastTimestamp FROM blocked_calls " +
+            "WHERE timestamp >= :fromMillis AND number IS NOT NULL " +
+            "GROUP BY number ORDER BY total DESC, lastTimestamp DESC LIMIT :limit"
+    )
+    fun observeTopNumbers(fromMillis: Long, limit: Int): Flow<List<TopNumberRow>>
+
+    @Query("SELECT timestamp FROM blocked_calls WHERE timestamp >= :fromMillis ORDER BY timestamp ASC")
+    fun observeTimestamps(fromMillis: Long): Flow<List<Long>>
+
     @Query("DELETE FROM blocked_calls WHERE id = :id")
     suspend fun deleteById(id: Long)
 

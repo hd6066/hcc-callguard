@@ -44,8 +44,13 @@ expire. A schedule switches protection ON when its window starts and puts back w
 when it ends. If you change protection yourself during a window, that choice is respected
 until the window ends. Schedules use WorkManager, are restored after a restart, a time zone
 or clock change and an update, and are also re-checked at every incoming call, because Android
-may delay background work (battery saver, Doze). Analytics and backup screens show empty
-states until their phases are built.
+may delay background work (battery saver, Doze).
+**Phase 8: analytics.** The Analytics tab and the Dashboard preview are calculated from the
+blocked calls stored on the device: today, last 7 days, last 30 days and all-time totals, a
+daily, weekly or monthly chart, the share of each blocking reason, Strict versus Smart, and
+the most frequently blocked numbers, with a date filter. Nothing is estimated; with no data a
+section says so. Allowed calls and WhatsApp notifications are not counted. The backup screen
+shows an empty state until its phase is built.
 
 Internet access is used only when you tap **Check for updates** in Settings. It is never
 used to screen calls and no personal data is sent. Library components (for example

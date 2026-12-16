@@ -27,6 +27,8 @@ import `in`.hariom.callguard.data.automation.ProtectionControllerImpl
 import `in`.hariom.callguard.data.automation.ScheduleRepositoryImpl
 import `in`.hariom.callguard.data.automation.TemporaryExceptionRepositoryImpl
 import `in`.hariom.callguard.domain.automation.ProtectionController
+import `in`.hariom.callguard.data.analytics.AnalyticsRepositoryImpl
+import `in`.hariom.callguard.domain.repository.AnalyticsRepository
 import `in`.hariom.callguard.domain.repository.AutomationStateRepository
 import `in`.hariom.callguard.domain.repository.FirewallRuleRepository
 import `in`.hariom.callguard.domain.repository.ScheduleRepository
@@ -121,4 +123,8 @@ abstract class RepositoryModule {
     @Binds
     @Singleton
     abstract fun bindProtectionController(impl: ProtectionControllerImpl): ProtectionController
+
+    @Binds
+    @Singleton
+    abstract fun bindAnalyticsRepository(impl: AnalyticsRepositoryImpl): AnalyticsRepository
 }

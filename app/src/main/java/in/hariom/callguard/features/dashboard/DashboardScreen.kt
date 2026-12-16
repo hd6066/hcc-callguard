@@ -30,6 +30,7 @@ import `in`.hariom.callguard.features.setup.SetupViewModel
 import `in`.hariom.callguard.ui.components.OnActivityResume
 import `in`.hariom.callguard.domain.model.StrictModePolicy
 import `in`.hariom.callguard.features.automation.AutomationBanner
+import `in`.hariom.callguard.ui.components.BarChart
 import `in`.hariom.callguard.ui.components.BlockedCallRow
 import `in`.hariom.callguard.ui.components.ProtectionPausedCard
 import `in`.hariom.callguard.ui.components.ReadinessCard
@@ -57,6 +58,7 @@ fun DashboardScreen(
     val readiness by setupViewModel.readiness.collectAsStateWithLifecycle()
     val stats by dashboardViewModel.stats.collectAsStateWithLifecycle()
     val recent by dashboardViewModel.recent.collectAsStateWithLifecycle()
+    val weekly by dashboardViewModel.weekly.collectAsStateWithLifecycle()
     OnActivityResume { setupViewModel.refresh(false) }
 
     ScreenScaffold(title = "HCC CALLGUARD") { padding ->
@@ -164,11 +166,25 @@ fun DashboardScreen(
 
             SectionHeader("Statistics")
             PremiumCard {
-                EmptyState(
-                    icon = Icons.Filled.BarChart,
-                    title = "No statistics yet",
-                    description = "Charts appear here once HCC CALLGUARD has blocked calls."
-                )
+                if (weekly.sumOf { it.count } == 0) {
+                    EmptyState(
+                        icon = Icons.Filled.BarChart,
+                        title = "Nothing blocked in the last 7 days",
+                        description = "Charts appear here once HCC CALLGUARD has blocked calls."
+                    )
+                } else {
+                    Column(
+                        modifier = Modifier.padding(16.dp),
+                        verticalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        Text("Blocked per day, last 7 days", style = MaterialTheme.typography.titleMedium)
+                        BarChart(
+                            buckets = weekly,
+                            description = "Bar chart of blocked calls per day for the last 7 days, " +
+                                "${weekly.sumOf { it.count }} in total"
+                        )
+                    }
+                }
                 TextButton(
                     onClick = { onOpenTab(Routes.ANALYTICS) },
                     modifier = Modifier
