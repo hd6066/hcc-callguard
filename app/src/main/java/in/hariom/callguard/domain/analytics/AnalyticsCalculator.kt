@@ -63,7 +63,7 @@ object AnalyticsCalculator {
         val first = firstWeek(nowMillis, zone)
         val counts = IntArray(WEEKLY_WEEKS)
         timestamps.forEach { timestamp ->
-            val index = (ChronoUnit.DAYS.between(first, dateOf(timestamp, zone)) / 7).toInt()
+            val index = Math.floorDiv(ChronoUnit.DAYS.between(first, dateOf(timestamp, zone)), 7L).toInt()
             if (index in 0 until WEEKLY_WEEKS) counts[index]++
         }
         val format = DateTimeFormatter.ofPattern("d MMM")
