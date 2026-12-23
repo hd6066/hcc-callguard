@@ -11,6 +11,9 @@ interface ProfileDao {
     @Insert
     suspend fun insert(entity: ProtectionProfileEntity): Long
 
+    @Query("DELETE FROM protection_profiles")
+    suspend fun deleteAll()
+
     @Query("DELETE FROM protection_profiles WHERE id = :id")
     suspend fun deleteById(id: Long)
 

@@ -15,6 +15,9 @@ interface TrustedNumberDao {
     @Update
     suspend fun update(entity: TrustedNumberEntity)
 
+    @Query("DELETE FROM trusted_numbers")
+    suspend fun deleteAll()
+
     @Query("DELETE FROM trusted_numbers WHERE id = :id")
     suspend fun deleteById(id: Long)
 

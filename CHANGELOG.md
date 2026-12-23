@@ -2,6 +2,26 @@
 
 All notable changes are documented here. Format based on Keep a Changelog.
 
+## [0.12.0] - Phase 9
+
+### Added
+- Backup and Restore screen: export a JSON backup of the whitelist, blacklist, firewall
+  rules, schedules, profiles and, optionally, the protection mode and Smart rules.
+- Export of the blocked call history as CSV from the same screen.
+- Import with validation: bad files are refused with a clear message, and invalid entries
+  are skipped and listed in an error report that can be copied.
+- Restore preview with counts of new entries and duplicates before anything is changed.
+- Merge (adds new entries, keeps yours) or Replace (clears the five lists first); both need
+  an explicit confirmation. Settings are restored only if you tick the box.
+- Duplicate detection: phone numbers by the same careful matching as calls, rules by type and
+  value, schedules by days, times and mode, profiles by name.
+- Files are written and read through Android's file picker; no storage permission.
+- Unit tests for the file format, validation, round trips and the restore planning.
+
+### Notes
+- Backups are not encrypted and the blocked call history is not part of the JSON file.
+- Temporary protection, temporary trusted numbers and counters are never backed up.
+
 ## [0.11.0] - Phase 8
 
 ### Added

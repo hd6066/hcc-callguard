@@ -16,6 +16,9 @@ abstract class FirewallRuleDao {
     @Update
     abstract suspend fun update(entity: FirewallRuleEntity)
 
+    @Query("DELETE FROM firewall_rules")
+    abstract suspend fun deleteAll()
+
     @Query("DELETE FROM firewall_rules WHERE id = :id")
     abstract suspend fun deleteById(id: Long)
 

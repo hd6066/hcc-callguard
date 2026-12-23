@@ -15,6 +15,9 @@ interface ScheduleDao {
     @Update
     suspend fun update(entity: ScheduleEntity)
 
+    @Query("DELETE FROM schedules")
+    suspend fun deleteAll()
+
     @Query("DELETE FROM schedules WHERE id = :id")
     suspend fun deleteById(id: Long)
 

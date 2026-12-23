@@ -49,8 +49,14 @@ may delay background work (battery saver, Doze).
 blocked calls stored on the device: today, last 7 days, last 30 days and all-time totals, a
 daily, weekly or monthly chart, the share of each blocking reason, Strict versus Smart, and
 the most frequently blocked numbers, with a date filter. Nothing is estimated; with no data a
-section says so. Allowed calls and WhatsApp notifications are not counted. The backup screen
-shows an empty state until its phase is built.
+section says so. Allowed calls and WhatsApp notifications are not counted.
+**Phase 9: backup and restore.** Export your whitelist, blacklist, firewall rules, schedules
+and profiles (and optionally the protection mode and Smart rules) to a JSON file, and export
+the blocked call history as CSV. Import shows a preview first: what is new, what is a
+duplicate, and a report of any invalid entries. You choose Merge (adds only what is new) or
+Replace (clears the current lists first), and nothing changes until you confirm. Files go
+through Android's file picker, so no storage permission is needed. Backups are plain text
+and not encrypted, and they contain no keys or passwords.
 
 Internet access is used only when you tap **Check for updates** in Settings. It is never
 used to screen calls and no personal data is sent. Library components (for example

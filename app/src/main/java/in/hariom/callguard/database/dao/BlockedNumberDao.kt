@@ -15,6 +15,9 @@ interface BlockedNumberDao {
     @Update
     suspend fun update(entity: BlockedNumberEntity)
 
+    @Query("DELETE FROM blocked_numbers")
+    suspend fun deleteAll()
+
     @Query("DELETE FROM blocked_numbers WHERE id = :id")
     suspend fun deleteById(id: Long)
 
