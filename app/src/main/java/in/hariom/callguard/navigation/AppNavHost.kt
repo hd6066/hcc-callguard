@@ -40,7 +40,10 @@ import `in`.hariom.callguard.features.whatsapp.WhatsAppScreen
 import `in`.hariom.callguard.features.whitelist.WhitelistScreen
 
 @Composable
-fun AppNavHost(navController: NavHostController = rememberNavController()) {
+fun AppNavHost(
+    navController: NavHostController = rememberNavController(),
+    startRoute: String = Routes.SPLASH
+) {
     val backStackEntry by navController.currentBackStackEntryAsState()
     val currentRoute = backStackEntry?.destination?.route
     val showBottomBar = currentRoute != null && currentRoute in BottomDestinations.routes
@@ -74,7 +77,7 @@ fun AppNavHost(navController: NavHostController = rememberNavController()) {
     ) { innerPadding ->
         NavHost(
             navController = navController,
-            startDestination = Routes.SPLASH,
+            startDestination = startRoute,
             modifier = Modifier.padding(innerPadding),
             enterTransition = { fadeIn(tween(220)) },
             exitTransition = { fadeOut(tween(160)) },
@@ -122,7 +125,9 @@ fun AppNavHost(navController: NavHostController = rememberNavController()) {
             composable(Routes.FIREWALL) { FirewallScreen(onBack = goBack) }
             composable(Routes.AUTOMATION) { AutomationScreen(onBack = goBack) }
             composable(Routes.BACKUP) { BackupRestoreScreen(onBack = goBack) }
-            composable(Routes.PRIVACY) { PrivacySecurityScreen(onBack = goBack) }
+            composable(Routes.PRIVACY) {
+                PrivacySecurityScreen(onBack = goBack, onOpenSetup = openSetup)
+            }
             composable(Routes.ABOUT) { AboutScreen(onBack = goBack) }
             composable(Routes.UPDATE) { AppUpdateScreen(onBack = goBack) }
             composable(Routes.WHATSAPP) { WhatsAppScreen(onBack = goBack) }

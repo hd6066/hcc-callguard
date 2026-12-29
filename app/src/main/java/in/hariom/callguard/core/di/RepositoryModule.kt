@@ -30,7 +30,14 @@ import `in`.hariom.callguard.domain.automation.ProtectionController
 import `in`.hariom.callguard.data.analytics.AnalyticsRepositoryImpl
 import `in`.hariom.callguard.data.backup.BackupRepositoryImpl
 import `in`.hariom.callguard.domain.repository.AnalyticsRepository
+import `in`.hariom.callguard.data.privacy.DataManagementRepositoryImpl
+import `in`.hariom.callguard.data.security.SecurityRepositoryImpl
 import `in`.hariom.callguard.domain.repository.BackupRepository
+import `in`.hariom.callguard.domain.repository.DataManagementRepository
+import `in`.hariom.callguard.domain.repository.SecurityRepository
+import `in`.hariom.callguard.domain.security.Pepper
+import `in`.hariom.callguard.domain.security.PinStore
+import `in`.hariom.callguard.security.AndroidKeystorePepper
 import `in`.hariom.callguard.domain.repository.AutomationStateRepository
 import `in`.hariom.callguard.domain.repository.FirewallRuleRepository
 import `in`.hariom.callguard.domain.repository.ScheduleRepository
@@ -133,4 +140,22 @@ abstract class RepositoryModule {
     @Binds
     @Singleton
     abstract fun bindBackupRepository(impl: BackupRepositoryImpl): BackupRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindSecurityRepository(impl: SecurityRepositoryImpl): SecurityRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindPinStore(impl: SecurityRepositoryImpl): PinStore
+
+    @Binds
+    @Singleton
+    abstract fun bindPepper(impl: AndroidKeystorePepper): Pepper
+
+    @Binds
+    @Singleton
+    abstract fun bindDataManagementRepository(
+        impl: DataManagementRepositoryImpl
+    ): DataManagementRepository
 }

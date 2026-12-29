@@ -112,7 +112,7 @@ fun SettingsScreen(
             NavRow(
                 icon = Icons.Filled.PrivacyTip,
                 title = "Privacy & Security",
-                subtitle = "Permissions and data on this device",
+                subtitle = "App lock, permissions and your data",
                 onClick = { onOpenScreen(Routes.PRIVACY) }
             )
             NavRow(

@@ -57,6 +57,13 @@ duplicate, and a report of any invalid entries. You choose Merge (adds only what
 Replace (clears the current lists first), and nothing changes until you confirm. Files go
 through Android's file picker, so no storage permission is needed. Backups are plain text
 and not encrypted, and they contain no keys or passwords.
+**Phase 10: privacy and app security.** An optional app lock with a PIN (and fingerprint or
+face unlock if your phone has it), configurable auto-lock, a screen-privacy switch that hides
+the app in recent apps and blocks screenshots, a permission status dashboard, export of all
+your data, and controls to delete the call history or everything. The PIN is never stored: only
+a salted, slow hash that is also bound to a key in the Android Keystore, with growing delays
+after wrong tries. The app lock protects opening this app; call blocking keeps working while it
+is locked. The database is not encrypted; it is protected by Android's app sandbox.
 
 Internet access is used only when you tap **Check for updates** in Settings. It is never
 used to screen calls and no personal data is sent. Library components (for example

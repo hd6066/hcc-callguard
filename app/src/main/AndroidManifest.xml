@@ -17,6 +17,9 @@
     <!-- Lets schedules be restored after a restart. No prompt; it is a normal permission. -->
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
 
+    <!-- Lets the optional app lock offer fingerprint or face unlock. Normal permission, no prompt. -->
+    <uses-permission android:name="android.permission.USE_BIOMETRIC" />
+
     <application
         android:name=".CallGuardApp"
         android:allowBackup="false"

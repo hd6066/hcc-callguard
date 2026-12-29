@@ -2,6 +2,27 @@
 
 All notable changes are documented here. Format based on Keep a Changelog.
 
+## [0.13.0] - Phase 10
+
+### Added
+- Optional app lock with a 4 to 8 digit PIN. The PIN is stored only as a salted PBKDF2 hash
+  that is also bound to a non-exportable Android Keystore key. Weak PINs (repeated digits,
+  straight runs) are refused, and wrong tries cause growing delays (30 seconds up to 15 minutes).
+- Fingerprint or face unlock through Android's BiometricPrompt (strong biometrics only), with
+  the PIN as fallback.
+- Auto-lock after leaving the app: immediately, 30 seconds, 1, 5 or 15 minutes.
+- Screen privacy switch: hides the app in recent apps and blocks screenshots.
+- Permission status dashboard with shortcuts to the right Android setting.
+- Your data: counts of what is stored, export of all personal data to a file, delete the call
+  history, or delete everything (typed confirmation).
+- USE_BIOMETRIC permission (normal, no prompt).
+- Unit tests for the PIN rules, hashing, lockout, auto-lock and PIN manager.
+
+### Notes
+- The lock protects the app screens. Call blocking continues while the app is locked.
+- The Room database is not encrypted. If the PIN cannot be verified (for example the Keystore key
+  is lost), the only recovery is clearing the app's data in Android settings.
+
 ## [0.12.0] - Phase 9
 
 ### Added
